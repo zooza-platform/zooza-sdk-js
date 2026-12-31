@@ -133,7 +133,7 @@ export class SessionsResource extends Resource {
    * `POST /events` · 5 points
    */
   createMany(body: PostEventsData["body"], options: CallOptions = {}): Promise<PostEventsResponse> {
-    return this.core.call({ method: "POST", path: "/events" }, { body, ...options }) as Promise<PostEventsResponse>;
+    return this.core.call({ method: "POST", path: "/events", repeat: "duplicate" }, { body, ...options }) as Promise<PostEventsResponse>;
   }
 
   /**
@@ -142,7 +142,7 @@ export class SessionsResource extends Resource {
    * `PUT /events` · 5 points
    */
   updateMany(body: PutEventsData["body"], options: CallOptions = {}): Promise<PutEventsResponse> {
-    return this.core.call({ method: "PUT", path: "/events" }, { body, ...options }) as Promise<PutEventsResponse>;
+    return this.core.call({ method: "PUT", path: "/events", repeat: "side_effect" }, { body, ...options }) as Promise<PutEventsResponse>;
   }
 
   /**
@@ -160,7 +160,7 @@ export class SessionsResource extends Resource {
    * `PUT /events/{ID}` · 5 points
    */
   update(id: number | string, body: PutEventsIdData["body"], options: CallOptions = {}): Promise<PutEventsIdResponse> {
-    return this.core.call({ method: "PUT", path: "/events/{ID}" }, { ids: [id], body, ...options }) as Promise<PutEventsIdResponse>;
+    return this.core.call({ method: "PUT", path: "/events/{ID}", repeat: "side_effect" }, { ids: [id], body, ...options }) as Promise<PutEventsIdResponse>;
   }
 }
 
@@ -171,7 +171,7 @@ export class ExtraFieldsResource extends Resource {
    * `POST /extra_fields` · 5 points
    */
   set(body: PostExtraFieldsData["body"], options: CallOptions = {}): Promise<PostExtraFieldsResponse> {
-    return this.core.call({ method: "POST", path: "/extra_fields" }, { body, ...options }) as Promise<PostExtraFieldsResponse>;
+    return this.core.call({ method: "POST", path: "/extra_fields", repeat: "no_effect" }, { body, ...options }) as Promise<PostExtraFieldsResponse>;
   }
 
   /**
@@ -180,7 +180,7 @@ export class ExtraFieldsResource extends Resource {
    * `PUT /extra_fields/{ID}` · 5 points
    */
   update(id: number | string, body: PutExtraFieldsIdData["body"], options: CallOptions = {}): Promise<PutExtraFieldsIdResponse> {
-    return this.core.call({ method: "PUT", path: "/extra_fields/{ID}" }, { ids: [id], body, ...options }) as Promise<PutExtraFieldsIdResponse>;
+    return this.core.call({ method: "PUT", path: "/extra_fields/{ID}", repeat: "no_effect" }, { ids: [id], body, ...options }) as Promise<PutExtraFieldsIdResponse>;
   }
 }
 
@@ -258,7 +258,7 @@ export class RegistrationsResource extends Resource {
    * `PUT /registrations/{ID}` · 5 points
    */
   update(id: number | string, body: PutRegistrationsIdData["body"], options: CallOptions & { query?: NonNullable<PutRegistrationsIdData["query"]> } = {}): Promise<unknown> {
-    return this.core.call({ method: "PUT", path: "/registrations/{ID}" }, { ids: [id], body, ...options }) as Promise<unknown>;
+    return this.core.call({ method: "PUT", path: "/registrations/{ID}", repeat: "side_effect" }, { ids: [id], body, ...options }) as Promise<unknown>;
   }
 }
 
@@ -278,7 +278,7 @@ export class ProgrammesResource extends Resource {
    * `POST /courses` · 5 points
    */
   create(body: PostCoursesData["body"], options: CallOptions = {}): Promise<PostCoursesResponse> {
-    return this.core.call({ method: "POST", path: "/courses" }, { body, ...options }) as Promise<PostCoursesResponse>;
+    return this.core.call({ method: "POST", path: "/courses", repeat: "duplicate" }, { body, ...options }) as Promise<PostCoursesResponse>;
   }
 
   /**
@@ -296,7 +296,7 @@ export class ProgrammesResource extends Resource {
    * `PUT /courses/{ID}` · 5 points
    */
   update(id: number | string, body: PutCoursesIdData["body"], options: CallOptions = {}): Promise<PutCoursesIdResponse> {
-    return this.core.call({ method: "PUT", path: "/courses/{ID}" }, { ids: [id], body, ...options }) as Promise<PutCoursesIdResponse>;
+    return this.core.call({ method: "PUT", path: "/courses/{ID}", repeat: "no_effect" }, { ids: [id], body, ...options }) as Promise<PutCoursesIdResponse>;
   }
 }
 
@@ -325,7 +325,7 @@ export class ClassesResource extends Resource {
    * `POST /schedules` · 5 points
    */
   create(body: PostSchedulesData["body"], options: CallOptions = {}): Promise<PostSchedulesResponse> {
-    return this.core.call({ method: "POST", path: "/schedules" }, { body, ...options }) as Promise<PostSchedulesResponse>;
+    return this.core.call({ method: "POST", path: "/schedules", repeat: "duplicate" }, { body, ...options }) as Promise<PostSchedulesResponse>;
   }
 
   /**
@@ -343,7 +343,7 @@ export class ClassesResource extends Resource {
    * `PUT /schedules/{ID}` · 5 points
    */
   update(id: number | string, body: PutSchedulesIdData["body"], options: CallOptions = {}): Promise<PutSchedulesIdResponse> {
-    return this.core.call({ method: "PUT", path: "/schedules/{ID}" }, { ids: [id], body, ...options }) as Promise<PutSchedulesIdResponse>;
+    return this.core.call({ method: "PUT", path: "/schedules/{ID}", repeat: "no_effect" }, { ids: [id], body, ...options }) as Promise<PutSchedulesIdResponse>;
   }
 }
 
@@ -392,7 +392,7 @@ export class PaymentsResource extends Resource {
    * `POST /payments` · 5 points
    */
   recordMany(body: PostPaymentsData["body"], options: CallOptions = {}): Promise<PostPaymentsResponse> {
-    return this.core.call({ method: "POST", path: "/payments" }, { body, ...options }) as Promise<PostPaymentsResponse>;
+    return this.core.call({ method: "POST", path: "/payments", repeat: "side_effect" }, { body, ...options }) as Promise<PostPaymentsResponse>;
   }
 
   /**
@@ -537,7 +537,7 @@ export class InvoicesResource extends Resource {
    * `POST /customer_invoices` · 5 points
    */
   create(body: PostCustomerInvoicesData["body"], options: CallOptions = {}): Promise<PostCustomerInvoicesResponse> {
-    return this.core.call({ method: "POST", path: "/customer_invoices" }, { body, ...options }) as Promise<PostCustomerInvoicesResponse>;
+    return this.core.call({ method: "POST", path: "/customer_invoices", repeat: "side_effect" }, { body, ...options }) as Promise<PostCustomerInvoicesResponse>;
   }
 
   /**
@@ -597,6 +597,15 @@ export class UsersResource extends Resource {
   list(query: NonNullable<GetUsersData["query"]> = {}, options: CallOptions = {}): Promise<ListPage<GetUsersResponse, "data">> {
     return this.core.call({ method: "GET", path: "/users", list: "paged" }, { query, ...options }) as Promise<ListPage<GetUsersResponse, "data">>;
   }
+
+  /**
+   * List users: every page, in one array. Fails rather than return a part of the list. Each page is one call.
+   *
+   * `GET /users` · 2 points
+   */
+  listAll(query: Omit<NonNullable<GetUsersData["query"]>, "page"> = {}, options: CallOptions = {}): Promise<ListItem<GetUsersResponse, "data">[]> {
+    return this.core.all({ method: "GET", path: "/users", list: "paged" }, { query, ...options }) as Promise<ListItem<GetUsersResponse, "data">[]>;
+  }
 }
 
 export class MessageJobsResource extends Resource {
@@ -624,7 +633,7 @@ export class MessageJobsResource extends Resource {
    * `POST /message_jobs` · 5 points
    */
   send(body: PostMessageJobsData["body"], options: CallOptions & { query?: NonNullable<PostMessageJobsData["query"]> } = {}): Promise<PostMessageJobsResponse> {
-    return this.core.call({ method: "POST", path: "/message_jobs" }, { body, ...options }) as Promise<PostMessageJobsResponse>;
+    return this.core.call({ method: "POST", path: "/message_jobs", repeat: "side_effect" }, { body, ...options }) as Promise<PostMessageJobsResponse>;
   }
 
   /**
@@ -660,7 +669,7 @@ export class MessageJobsResource extends Resource {
    * `POST /message_jobs/{ID}/approve` · 5 points
    */
   approve(id: number | string, options: CallOptions = {}): Promise<PostMessageJobsIdApproveResponse> {
-    return this.core.call({ method: "POST", path: "/message_jobs/{ID}/approve" }, { ids: [id], ...options }) as Promise<PostMessageJobsIdApproveResponse>;
+    return this.core.call({ method: "POST", path: "/message_jobs/{ID}/approve", repeat: "no_effect" }, { ids: [id], ...options }) as Promise<PostMessageJobsIdApproveResponse>;
   }
 
   /**
@@ -669,7 +678,7 @@ export class MessageJobsResource extends Resource {
    * `POST /message_jobs/{ID}/cancel` · 5 points
    */
   cancel(id: number | string, options: CallOptions = {}): Promise<PostMessageJobsIdCancelResponse> {
-    return this.core.call({ method: "POST", path: "/message_jobs/{ID}/cancel" }, { ids: [id], ...options }) as Promise<PostMessageJobsIdCancelResponse>;
+    return this.core.call({ method: "POST", path: "/message_jobs/{ID}/cancel", repeat: "no_effect" }, { ids: [id], ...options }) as Promise<PostMessageJobsIdCancelResponse>;
   }
 }
 
