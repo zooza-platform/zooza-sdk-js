@@ -63,6 +63,7 @@ try {
 | `problems` | On a `422`: everything that was wrong with the request |
 | `requestId` | Quote it when you contact support |
 | `mayHaveBeenApplied` | A write failed, but the change may have been made |
+| `repeat` | On a failed write: what sending it again would do if the first one went through. `no_effect`, `duplicate` (a second record) or `side_effect` (such as another email) |
 
 ## What it repeats, and what it doesn't
 
