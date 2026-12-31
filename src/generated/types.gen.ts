@@ -22,327 +22,327 @@ export type Registration = {
     /**
      * Registration id (`GET /v3/registrations/{ID}`).
      */
-    registration_id?: number;
+    registration_id: number;
     /**
      * Note the customer wrote in the booking form.
      */
-    note?: string | null;
+    note: string | null;
     /**
      * When the booking was created.
      */
-    created?: string | null;
+    created: string | null;
     /**
      * When the booking was last changed.
      */
-    updated?: string | null;
+    updated: string | null;
     /**
      * How the booking was created: `widget` (online booking form; an empty value or `null` means the same), `manual` (added by the company), `import`, `copy` (copied from another booking), `move` (moved from another class), `trial` (converted from a trial), `retention` (re-enrolment into a following term), `share_link` (booked through a link the company shared), `referral` (booked through a referral programme), `network` (transferred from another company of the network) or `priority` (booked during the programme's priority-registration window).
      */
-    origin?: string | null;
+    origin: string | null;
     /**
      * The programme booked (`GET /v3/courses/{ID}`).
      */
-    course_id?: number;
+    course_id: number;
     /**
      * Whether the booking has an active payment plan.
      */
-    __calc__has_payment_schedule?: boolean;
+    __calc__has_payment_schedule: boolean;
     /**
      * Whether the booking has ever had a payment plan, active or stopped.
      */
-    __calc__has_any_payment_schedule?: boolean;
+    __calc__has_any_payment_schedule: boolean;
     /**
      * Total value of the booking: `payment_debt` plus the payment-plan instalments not charged yet. Negative when something is owed or due. In the booking's currency (`currency`).
      */
-    __calc__current_value?: number;
+    __calc__current_value: number;
     /**
      * Name of the booking's active payment plan. `null` when it has none.
      */
-    __payment_schedules_templates__name?: string | null;
+    __payment_schedules_templates__name: string | null;
     /**
      * Number of instalments of the active payment plan, charged and still to be charged. `0` when there is no active plan.
      */
-    __calc__scheduled_payments__total_payments?: number;
+    __calc__scheduled_payments__total_payments: number;
     /**
      * Number of instalments of the active payment plan already charged. `0` when there is no active plan.
      */
-    __calc__scheduled_payments__processed_payments?: number;
+    __calc__scheduled_payments__processed_payments: number;
     /**
      * Date of the next instalment of the active payment plan still to be charged (`YYYY-MM-DD`). `null` when there is none.
      */
-    __calc__scheduled_payments__next_payment?: string | null;
+    __calc__scheduled_payments__next_payment: string | null;
     /**
      * The active payment plan applied to the booking. `0` when it has none.
      */
-    payment_schedule_order_id?: number;
+    payment_schedule_order_id: number;
     /**
      * The class booked (`GET /v3/schedules`).
      */
-    schedule_id?: number;
+    schedule_id: number;
     /**
      * The company's internal note on the booking. Not shown to the customer.
      */
-    company_note?: string | null;
+    company_note: string | null;
     /**
      * The billing period (term block) the booking belongs to.
      */
-    billing_period_id?: number;
+    billing_period_id: number;
     /**
      * Payment method chosen when booking, for example `cash`, `bank_transfer`, `online_card`, `online_transfer` or `direct_debit`. Empty when none was chosen.
      */
-    payment_method?: string | null;
+    payment_method: string | null;
     /**
      * Booking status. `registered`: enrolled. `waitlist`: on the waiting list. `late`: booked after the class started and waiting for the company to confirm it. Trials: `trial_not_started` (trial requested, but the class has no session to attend yet), `trial_started` (trial booked), `trial_ended` (the trial sessions are over and no decision has been made), `trial_won` (converted into a registration, see `next`), `trial_lost` (did not convert). `canceled`: cancelled. `deleted`: deleted; it can be restored for 30 days. A `pre_` prefix (`pre_registered`, `pre_waitlist`, `pre_late`, `pre_trial_not_started`, `pre_trial_started`) marks a booking a client made that is waiting for them to confirm it with a one-time code (OTP); the prefix is dropped once they confirm. Bookings the company makes have no prefix. `pre_insert` exists only while a booking is being created.
      */
-    status?: 'pre_insert' | 'pre_registered' | 'registered' | 'trial_not_started' | 'pre_trial_not_started' | 'trial_started' | 'pre_trial_started' | 'trial_ended' | 'trial_won' | 'trial_lost' | 'waitlist' | 'pre_waitlist' | 'pre_late' | 'late' | 'canceled' | 'deleted' | null | (string & {});
+    status: 'pre_insert' | 'pre_registered' | 'registered' | 'trial_not_started' | 'pre_trial_not_started' | 'trial_started' | 'pre_trial_started' | 'trial_ended' | 'trial_won' | 'trial_lost' | 'waitlist' | 'pre_waitlist' | 'pre_late' | 'late' | 'canceled' | 'deleted' | null | (string & {});
     /**
      * The customer account that made the booking: the buyer's user account.
      */
-    user_id?: number;
+    user_id: number;
     /**
      * First name of the customer account that made the booking (`user_id`).
      */
-    first_name?: string | null;
+    first_name: string | null;
     /**
      * Last name of the customer account that made the booking (`user_id`).
      */
-    last_name?: string | null;
+    last_name: string | null;
     /**
      * Email of the customer account that made the booking (`user_id`).
      */
-    email?: string | null;
+    email: string | null;
     /**
      * Phone number of the customer account that made the booking (`user_id`).
      */
-    phone?: string | null;
+    phone: string | null;
     /**
      * Full name of the customer account that made the booking (`user_id`).
      */
-    full_name?: string | null;
+    full_name: string | null;
     /**
      * Same as `__calc__balance` on the registration detail: negative while money is still owed, `0` when settled, positive when overpaid. In the booking's currency (`currency`).
      */
-    payment_balance?: number;
+    payment_balance: number;
     /**
      * Same as `__calc__debt` on the registration detail: total owed, negative, or `0` when nothing is owed. In the booking's currency (`currency`).
      */
-    payment_debt?: number;
+    payment_debt: number;
     /**
      * Same as `__calc__paid` on the registration detail: total money received, less refunds. In the booking's currency (`currency`).
      */
-    payment_paid?: number;
+    payment_paid: number;
     /**
      * Total money received for the booking (online payments, bank transfers, direct debits and payments the company recorded), less refunds, including money moved in from bookings it pays for. Positive. In the booking's currency (`currency`).
      */
-    __calc__paid?: number;
+    __calc__paid: number;
     /**
      * Number of sessions the booking still has ahead of it. Only the sessions of its own enrolment count: make-up sessions, free sessions and additional sessions do not.
      */
-    __calc__remaining_events?: number;
+    __calc__remaining_events: number;
     /**
      * Charges for the booking itself (programme or class price, payment-plan instalments and products), before discounts and without the registration fee. Negative. In the booking's currency (`currency`).
      */
-    __calc__course_payment?: number;
+    __calc__course_payment: number;
     /**
      * Registration fee charged on the booking. Negative; `0` when there is none. In the booking's currency (`currency`).
      */
-    __calc__registration_fee?: number;
+    __calc__registration_fee: number;
     /**
      * Payment state of the booking. `no_debt`: nothing to pay. `unpaid`, `partially_paid`, `paid`, `overpaid`. With a downpayment (`downpayment`), until its due date: `downpayment_unpaid`, `downpayment_partially_paid`, `downpayment_paid`; after the due date, once the downpayment is paid: `final_payment_unpaid`, `final_payment_partially_paid`, `final_payment_paid`, `final_payment_overpaid`. `awaiting_payment`: not paid yet, but within the grace period in `awaiting_payment_until`, so not overdue. `null` when not set.
      */
-    payment_status?: 'no_debt' | 'unpaid' | 'partially_paid' | 'paid' | 'overpaid' | 'downpayment_unpaid' | 'downpayment_partially_paid' | 'downpayment_paid' | 'final_payment_unpaid' | 'final_payment_partially_paid' | 'final_payment_paid' | 'final_payment_overpaid' | 'awaiting_payment' | null | (string & {});
+    payment_status: 'no_debt' | 'unpaid' | 'partially_paid' | 'paid' | 'overpaid' | 'downpayment_unpaid' | 'downpayment_partially_paid' | 'downpayment_paid' | 'final_payment_unpaid' | 'final_payment_partially_paid' | 'final_payment_paid' | 'final_payment_overpaid' | 'awaiting_payment' | null | (string & {});
     /**
      * Last day of a grace period for paying (`YYYY-MM-DD`). Until then an unpaid booking has `payment_status` `awaiting_payment` instead of an unpaid status. `null` when there is no grace period.
      */
-    awaiting_payment_until?: string | null;
+    awaiting_payment_until: string | null;
     /**
      * What set `awaiting_payment_until`: `default` (the company's payment due rules, when the debt was created), `scheduled_payment` (a payment-plan instalment was charged) or `manual` (set by the company; only the company can replace or remove it). `null` when there is no grace period.
      */
-    awaiting_payment_source?: 'default' | 'scheduled_payment' | 'manual' | null | (string & {});
+    awaiting_payment_source: 'default' | 'scheduled_payment' | 'manual' | null | (string & {});
     /**
      * The company's note on a grace period it set by hand (`awaiting_payment_source` `manual`).
      */
-    awaiting_payment_note?: string | null;
+    awaiting_payment_note: string | null;
     /**
      * When the booking last became unpaid (its `payment_status` moved to an unpaid status). `null` while it is not unpaid.
      */
-    __calc__unpaid_since?: string | null;
+    __calc__unpaid_since: string | null;
     /**
      * Posting date of the most recent money received for the booking. `null` when nothing has been received.
      */
-    __calc__payments__last_received_at?: string | null;
+    __calc__payments__last_received_at: string | null;
     /**
      * Zooza's built-in cancellation reason, as a code: `not_paid_default`, `dissatisfied_default`, `schedule_or_logistics_default`, `personal_default`, `price_default`, `other_default`, `admin_correction_default`, `automation_unpaid` (cancelled automatically for not paying) or `network_transfer`. `null` when the company's own reason was used (`cancellation_reason_id`) or the booking is not cancelled.
      */
-    cancellation_reason?: 'not_paid_default' | 'dissatisfied_default' | 'schedule_or_logistics_default' | 'personal_default' | 'price_default' | 'other_default' | 'admin_correction_default' | 'automation_unpaid' | 'network_transfer' | null | (string & {});
+    cancellation_reason: 'not_paid_default' | 'dissatisfied_default' | 'schedule_or_logistics_default' | 'personal_default' | 'price_default' | 'other_default' | 'admin_correction_default' | 'automation_unpaid' | 'network_transfer' | null | (string & {});
     /**
      * Reporting category of the cancellation: `not_paid`, `dissatisfied`, `schedule_or_logistics`, `personal`, `price`, `other`, `admin_correction` (a correction by the company, not churn), `transfer` (moved to another company of the network) or `unknown` (cancelled before categories existed). The API returns the code; translate it for display. `null` when the booking is not cancelled.
      */
-    cancellation_category?: 'not_paid' | 'dissatisfied' | 'schedule_or_logistics' | 'personal' | 'price' | 'other' | 'admin_correction' | 'transfer' | 'unknown' | null | (string & {});
+    cancellation_category: 'not_paid' | 'dissatisfied' | 'schedule_or_logistics' | 'personal' | 'price' | 'other' | 'admin_correction' | 'transfer' | 'unknown' | null | (string & {});
     /**
      * The company's own cancellation reason used. `null` when a built-in reason was used (`cancellation_reason`) or the booking is not cancelled.
      */
-    cancellation_reason_id?: number | null;
+    cancellation_reason_id: number | null;
     /**
      * Current text of the company's cancellation reason (`cancellation_reason_id`). `null` when there is none.
      */
-    cancellation_reason_label?: string | null;
+    cancellation_reason_label: string | null;
     /**
      * The user who cancelled the booking or scheduled its cancellation. `null` when it was cancelled automatically or is not cancelled.
      */
-    canceled_by_user_id?: number | null;
+    canceled_by_user_id: number | null;
     /**
      * Name of `canceled_by_user_id`, last name first. `null` when the booking was cancelled automatically or is not cancelled.
      */
-    canceled_by_name?: string | null;
+    canceled_by_name: string | null;
     /**
      * When the booking was cancelled. `null` when it is not cancelled.
      */
-    canceled_at?: string | null;
+    canceled_at: string | null;
     /**
      * The company's internal note on the customer, from the customer's record (not specific to this booking).
      */
-    internal_note?: string | null;
+    internal_note: string | null;
     /**
      * Participant's full name. From the booking's extra fields (`extra_fields` on `GET /v3/registrations/{ID}`).
      */
-    ef_full_name?: string | null;
+    ef_full_name: string | null;
     /**
      * Participant's date of birth (`YYYY-MM-DD`). From the booking's extra fields (`extra_fields` on `GET /v3/registrations/{ID}`).
      */
-    ef_dob?: string | null;
+    ef_dob: string | null;
     /**
      * Buyer's address as one line of text. From the booking's extra fields (`extra_fields` on `GET /v3/registrations/{ID}`).
      */
-    ef_address?: string | null;
+    ef_address: string | null;
     /**
      * Participant's personal identification number (for example a national ID or birth number). From the booking's extra fields (`extra_fields` on `GET /v3/registrations/{ID}`).
      */
-    ef_identification_number?: string | null;
+    ef_identification_number: string | null;
     /**
      * Name of the business to invoice. From the booking's extra fields (`extra_fields` on `GET /v3/registrations/{ID}`).
      */
-    ef_business_name?: string | null;
+    ef_business_name: string | null;
     /**
      * Address of the business to invoice. From the booking's extra fields (`extra_fields` on `GET /v3/registrations/{ID}`).
      */
-    ef_business_address?: string | null;
+    ef_business_address: string | null;
     /**
      * Registration number of the business to invoice. From the booking's extra fields (`extra_fields` on `GET /v3/registrations/{ID}`).
      */
-    ef_business_id?: string | null;
+    ef_business_id: string | null;
     /**
      * Tax identification number of the business to invoice. From the booking's extra fields (`extra_fields` on `GET /v3/registrations/{ID}`).
      */
-    ef_tax_id?: string | null;
+    ef_tax_id: string | null;
     /**
      * VAT number of the business to invoice. From the booking's extra fields (`extra_fields` on `GET /v3/registrations/{ID}`).
      */
-    ef_vat?: string | null;
+    ef_vat: string | null;
     /**
      * Answer to the programme's custom extra field 1: the field whose `column_name` is `extra_field_1` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    ef_extra_field_1?: string | null;
+    ef_extra_field_1: string | null;
     /**
      * Answer to the programme's custom extra field 2: the field whose `column_name` is `extra_field_2` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    ef_extra_field_2?: string | null;
+    ef_extra_field_2: string | null;
     /**
      * Answer to the programme's custom extra field 3: the field whose `column_name` is `extra_field_3` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    ef_extra_field_3?: string | null;
+    ef_extra_field_3: string | null;
     /**
      * Answer to the programme's custom extra field 4: the field whose `column_name` is `extra_field_4` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    ef_extra_field_4?: string | null;
+    ef_extra_field_4: string | null;
     /**
      * Answer to the programme's custom extra field 5: the field whose `column_name` is `extra_field_5` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    ef_extra_field_5?: string | null;
+    ef_extra_field_5: string | null;
     /**
      * Answer to the programme's custom extra field 6: the field whose `column_name` is `extra_field_6` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    ef_extra_field_6?: string | null;
+    ef_extra_field_6: string | null;
     /**
      * Answer to the programme's custom extra field 7: the field whose `column_name` is `extra_field_7` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    ef_extra_field_7?: string | null;
+    ef_extra_field_7: string | null;
     /**
      * Answer to the programme's custom extra field 8: the field whose `column_name` is `extra_field_8` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    ef_extra_field_8?: string | null;
+    ef_extra_field_8: string | null;
     /**
      * Answer to the programme's custom extra field 9: the field whose `column_name` is `extra_field_9` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    ef_extra_field_9?: string | null;
+    ef_extra_field_9: string | null;
     /**
      * Answer to the programme's custom extra field 10: the field whose `column_name` is `extra_field_10` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    ef_extra_field_10?: string | null;
+    ef_extra_field_10: string | null;
     /**
      * Answer to the programme's custom extra field 11: the field whose `column_name` is `extra_field_11` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    ef_extra_field_11?: string | null;
+    ef_extra_field_11: string | null;
     /**
      * Answer to the programme's custom extra field 12: the field whose `column_name` is `extra_field_12` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    ef_extra_field_12?: string | null;
+    ef_extra_field_12: string | null;
     /**
      * Answer to the programme's custom extra field 13: the field whose `column_name` is `extra_field_13` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    ef_extra_field_13?: string | null;
+    ef_extra_field_13: string | null;
     /**
      * Answer to the programme's custom extra field 14: the field whose `column_name` is `extra_field_14` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    ef_extra_field_14?: string | null;
+    ef_extra_field_14: string | null;
     /**
      * Answer to the programme's custom extra field 15: the field whose `column_name` is `extra_field_15` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    ef_extra_field_15?: string | null;
+    ef_extra_field_15: string | null;
     /**
      * Participant's citizenship as a two-letter country code (for example `SK`). From the booking's extra fields (`extra_fields` on `GET /v3/registrations/{ID}`).
      */
-    ef_citizenship?: string | null;
+    ef_citizenship: string | null;
     /**
      * Role of the customer account (`user_id`) in the company, for example `customer` or `inactive_customer`.
      */
-    role?: string | null;
+    role: string | null;
     /**
      * Date and time of the booking's first session: for a trial, its first booked session; otherwise the class's first scheduled session. Empty when not known.
      */
-    first_event?: string | null;
+    first_event: string | null;
     /**
      * Number of sessions the participant has attended on this booking.
      */
-    events_attended?: number;
+    events_attended: number;
     /**
      * Number of the customer account's bookings (not deleted) in the same billing period, this one included.
      */
-    registrations_count?: number;
+    registrations_count: number;
     /**
      * Currency of the booking's prices and payments (ISO 4217 code). `null` means the company's currency.
      */
-    currency?: string | null;
+    currency: string | null;
     /**
      * Exchange rate from the company's currency to the booking's `currency`, fixed when the booking was made (booking price = company price x rate). `0` or `1` when the booking is in the company's currency.
      */
-    currency_rate?: number;
+    currency_rate: number;
     /**
      * Date a scheduled cancellation takes effect (`YYYY-MM-DD`). The booking keeps its current status until then. `null` when none is scheduled.
      */
-    status_change_scheduled_at?: string | null;
+    status_change_scheduled_at: string | null;
     /**
      * Status the booking moves to on `status_change_scheduled_at`; currently always `canceled`. `null` when no change is scheduled.
      */
-    scheduled_status?: string | null;
+    scheduled_status: string | null;
     /**
      * The buyer: the person who made and pays for the booking, often a parent. Details in `buyer`.
      */
-    __calc__buyer_person_id?: number;
+    __calc__buyer_person_id: number;
     /**
      * The participant: the person who attends, often a child. Details in `customer`.
      */
-    __calc__customer_person_id?: number;
+    __calc__customer_person_id: number;
     /**
      * The programme booked.
      */
@@ -358,13 +358,13 @@ export type Registration = {
     /**
      * The buyer: the person who made and pays for the booking (`__calc__buyer_person_id`). `null` when unknown.
      */
-    buyer?: {
+    buyer: {
         [key: string]: unknown;
     } | null;
     /**
      * The participant: the person who attends (`__calc__customer_person_id`). `null` when unknown.
      */
-    customer?: {
+    customer: {
         [key: string]: unknown;
     } | null;
     /**
@@ -413,308 +413,308 @@ export type RegistrationDetail = {
     /**
      * Registration id.
      */
-    id?: number;
-    company_id?: CompanyId;
+    id: number;
+    company_id: CompanyId;
     /**
      * The programme booked (`GET /v3/courses/{ID}`).
      */
-    course_id?: number;
+    course_id: number;
     /**
      * The class booked (`GET /v3/schedules`).
      */
-    schedule_id?: number;
+    schedule_id: number;
     /**
      * The customer account that made the booking: the buyer's user account.
      */
-    user_id?: number;
+    user_id: number;
     /**
      * Number of places the booking takes in the class.
      */
-    slots?: number;
+    slots: number;
     /**
      * The billing period (term block) the booking belongs to.
      */
-    billing_period_id?: number;
+    billing_period_id: number;
     /**
      * The first registration of the group this booking belongs to (bookings made together, for example one per child). `0` when this booking is not under another one: it stands alone or is itself the first of a group. The rest of the group is in `linked_registrations`.
      */
-    parent?: number;
+    parent: number;
     /**
      * The payment plan template the customer chose when booking. `0` when none was chosen.
      */
-    preferred_payment_schedule?: number;
+    preferred_payment_schedule: number;
     /**
      * The class's payment plan the customer chose when booking. `0` when none was chosen.
      */
-    payment_schedule_id?: number;
+    payment_schedule_id: number;
     /**
      * Guest access to the booking: a second email address that can see the booking in its own customer profile (for example a second parent). The id of that access; `0` when there is none.
      */
-    guest_id?: number;
+    guest_id: number;
     /**
      * User account of the guest (`guest_id`). `0` when the guest has no account yet or there is no guest.
      */
-    __calc__guest_user_id?: number;
+    __calc__guest_user_id: number;
     /**
      * Make-up sessions this booking may take on top of the programme's make-up limit. `0`: none extra.
      */
-    extra_replacements_limit?: number;
+    extra_replacements_limit: number;
     /**
      * The registration that pays for this one: this booking's charges and payments go to that booking. `0` when the booking pays for itself.
      */
-    payments_managed_by?: number;
+    payments_managed_by: number;
     /**
      * VAT rate set on this booking in place of the default: the id of one of the company's VAT levels. `null` or `0`: the invoice profile's default applies, then the company's.
      */
-    vat_level?: number;
+    vat_level: number;
     /**
      * The buyer: the person who made and pays for the booking, often a parent. Details in `buyer`.
      */
-    __calc__buyer_person_id?: number;
+    __calc__buyer_person_id: number;
     /**
      * The participant: the person who attends, often a child. Details in `customer`.
      */
-    __calc__customer_person_id?: number;
+    __calc__customer_person_id: number;
     /**
      * The booking that follows this one, for example the registration a trial converted into or the copy for the next term. `0` when there is none.
      */
-    next?: number;
+    next: number;
     /**
      * The booking this one follows: the one it was converted, re-enrolled or copied from. `0` when there is none.
      */
-    previous?: number;
+    previous: number;
     /**
      * Programme the trial participant is invited to continue in after the trial. `0`: the trial's own programme.
      */
-    after_trial_course_id?: number;
+    after_trial_course_id: number;
     /**
      * Class the trial participant is invited to continue in after the trial. `0`: the trial's own class.
      */
-    after_trial_schedule_id?: number;
+    after_trial_schedule_id: number;
     /**
      * When `awaiting_payment_source` is `scheduled_payment`: the payment-plan instalment that set the grace period. `0` otherwise.
      */
-    awaiting_payment_reason?: number;
+    awaiting_payment_reason: number;
     /**
      * Number of instalments of the active payment plan, charged and still to be charged. `0` when there is no active plan.
      */
-    __calc__scheduled_payments__total_payments?: number;
+    __calc__scheduled_payments__total_payments: number;
     /**
      * Number of instalments of the active payment plan already charged. `0` when there is no active plan.
      */
-    __calc__scheduled_payments__processed_payments?: number;
+    __calc__scheduled_payments__processed_payments: number;
     /**
      * The user who deleted the booking. `0` when it is not deleted.
      */
-    deleted_by_user_id?: number;
+    deleted_by_user_id: number;
     /**
      * Number of sessions the booking still has ahead of it. Only the sessions of its own enrolment count: make-up sessions, free sessions and additional sessions do not.
      */
-    __calc__remaining_events?: number;
+    __calc__remaining_events: number;
     /**
      * Booking status. `registered`: enrolled. `waitlist`: on the waiting list. `late`: booked after the class started and waiting for the company to confirm it. Trials: `trial_not_started` (trial requested, but the class has no session to attend yet), `trial_started` (trial booked), `trial_ended` (the trial sessions are over and no decision has been made), `trial_won` (converted into a registration, see `next`), `trial_lost` (did not convert). `canceled`: cancelled. `deleted`: deleted; it can be restored for 30 days. A `pre_` prefix (`pre_registered`, `pre_waitlist`, `pre_late`, `pre_trial_not_started`, `pre_trial_started`) marks a booking a client made that is waiting for them to confirm it with a one-time code (OTP); the prefix is dropped once they confirm. Bookings the company makes have no prefix. `pre_insert` exists only while a booking is being created.
      */
-    status?: 'pre_insert' | 'pre_registered' | 'registered' | 'trial_not_started' | 'pre_trial_not_started' | 'trial_started' | 'pre_trial_started' | 'trial_ended' | 'trial_won' | 'trial_lost' | 'waitlist' | 'pre_waitlist' | 'pre_late' | 'late' | 'canceled' | 'deleted' | null | (string & {});
+    status: 'pre_insert' | 'pre_registered' | 'registered' | 'trial_not_started' | 'pre_trial_not_started' | 'trial_started' | 'pre_trial_started' | 'trial_ended' | 'trial_won' | 'trial_lost' | 'waitlist' | 'pre_waitlist' | 'pre_late' | 'late' | 'canceled' | 'deleted' | null | (string & {});
     /**
      * When the booking was created.
      */
-    created?: string | null;
+    created: string | null;
     /**
      * When the booking was last changed.
      */
-    updated?: string | null;
+    updated: string | null;
     /**
      * Note the customer wrote in the booking form.
      */
-    note?: string | null;
+    note: string | null;
     /**
      * The company's note for the customer, shown in their customer profile. HTML limited to basic formatting and links.
      */
-    public_note?: string | null;
+    public_note: string | null;
     /**
      * The company's internal note on the booking. Not shown to the customer.
      */
-    company_note?: string | null;
+    company_note: string | null;
     /**
      * Payment method chosen when booking, for example `cash`, `bank_transfer`, `online_card`, `online_transfer` or `direct_debit`. Empty when none was chosen.
      */
-    payment_method?: string | null;
+    payment_method: string | null;
     /**
      * Payment state of the booking. `no_debt`: nothing to pay. `unpaid`, `partially_paid`, `paid`, `overpaid`. With a downpayment (`downpayment`), until its due date: `downpayment_unpaid`, `downpayment_partially_paid`, `downpayment_paid`; after the due date, once the downpayment is paid: `final_payment_unpaid`, `final_payment_partially_paid`, `final_payment_paid`, `final_payment_overpaid`. `awaiting_payment`: not paid yet, but within the grace period in `awaiting_payment_until`, so not overdue. `null` when not set.
      */
-    payment_status?: 'no_debt' | 'unpaid' | 'partially_paid' | 'paid' | 'overpaid' | 'downpayment_unpaid' | 'downpayment_partially_paid' | 'downpayment_paid' | 'final_payment_unpaid' | 'final_payment_partially_paid' | 'final_payment_paid' | 'final_payment_overpaid' | 'awaiting_payment' | null | (string & {});
+    payment_status: 'no_debt' | 'unpaid' | 'partially_paid' | 'paid' | 'overpaid' | 'downpayment_unpaid' | 'downpayment_partially_paid' | 'downpayment_paid' | 'final_payment_unpaid' | 'final_payment_partially_paid' | 'final_payment_paid' | 'final_payment_overpaid' | 'awaiting_payment' | null | (string & {});
     /**
      * Full name of the customer account that made the booking (`user_id`).
      */
-    __users__full_name?: string | null;
+    __users__full_name: string | null;
     /**
      * Copied from `first_name` of the related user; read-only.
      */
-    __users__first_name?: string | null;
+    __users__first_name: string | null;
     /**
      * Copied from `last_name` of the related user; read-only.
      */
-    __users__last_name?: string | null;
+    __users__last_name: string | null;
     /**
      * Phone number of the customer account that made the booking (`user_id`).
      */
-    __users__phone?: string | null;
+    __users__phone: string | null;
     /**
      * Email of the customer account that made the booking (`user_id`).
      */
-    __users__email?: string | null;
+    __users__email: string | null;
     /**
      * Alternative email address for the booking's notifications. Empty or `null` when none.
      */
-    notify_alternate_email?: string | null;
+    notify_alternate_email: string | null;
     /**
      * Email of the guest with access to the booking (`guest_id`). Empty when there is none.
      */
-    __calc__guest_email?: string | null;
+    __calc__guest_email: string | null;
     /**
      * Who manages attendance in the class. `default`: the booking manages its own. `king_of_schedule`: this booking manages attendance for everyone in the class; cancelling a session cancels it for all of them. `limited`: another booking in the class manages it, so this one cannot cancel or reschedule its own sessions.
      */
-    attendance_management?: 'default' | 'king_of_schedule' | 'limited' | null | (string & {});
+    attendance_management: 'default' | 'king_of_schedule' | 'limited' | null | (string & {});
     /**
      * IBAN the customer pays to, when the booking has its own invoice profile (`invoice_profile`). `null` otherwise.
      */
-    iban?: string | null;
+    iban: string | null;
     /**
      * Account holder of `iban`. `null` when the booking has no invoice profile of its own.
      */
-    iban_account_holder?: string | null;
+    iban_account_holder: string | null;
     /**
      * SWIFT/BIC of `iban`. `null` when the booking has no invoice profile of its own.
      */
-    swift?: string | null;
+    swift: string | null;
     /**
      * How the booking was created: `widget` (online booking form; an empty value or `null` means the same), `manual` (added by the company), `import`, `copy` (copied from another booking), `move` (moved from another class), `trial` (converted from a trial), `retention` (re-enrolment into a following term), `share_link` (booked through a link the company shared), `referral` (booked through a referral programme), `network` (transferred from another company of the network) or `priority` (booked during the programme's priority-registration window).
      */
-    origin?: string | null;
+    origin: string | null;
     /**
      * Copied from `name` of the related programme; read-only.
      */
-    __courses__name?: string | null;
+    __courses__name: string | null;
     /**
      * Who must fill in the programme's extra fields in a booking for several people: `all` (everyone) or `other` (everyone except the first person).
      */
-    __courses__get_extra_fields_from?: string | null;
+    __courses__get_extra_fields_from: string | null;
     /**
      * Copied from `name` of the related class; read-only.
      */
-    __schedules__name?: string | null;
+    __schedules__name: string | null;
     /**
      * HTML summary of the booking: who is booked into what, with prices.
      */
-    __calc__order_summary?: string | null;
+    __calc__order_summary: string | null;
     /**
      * When the trial started. Meaningful only for trial bookings; on other bookings it can hold the creation time.
      */
-    trial_started?: string | null;
+    trial_started: string | null;
     /**
      * When the trial's sessions ended. `null` until then.
      */
-    trial_ended?: string | null;
+    trial_ended: string | null;
     /**
      * When the trial was marked lost (`trial_lost`). `null` otherwise.
      */
-    trial_lost?: string | null;
+    trial_lost: string | null;
     /**
      * When the trial was marked won (`trial_won`). `null` otherwise.
      */
-    trial_won?: string | null;
+    trial_won: string | null;
     /**
      * When the trial follow-up automation sent the link to book the full programme. `null` when not sent.
      */
-    booking_link_sent?: string | null;
+    booking_link_sent: string | null;
     /**
      * When the trial follow-up automation sent the first reminder. `null` when not sent.
      */
-    first_followup_sent?: string | null;
+    first_followup_sent: string | null;
     /**
      * When the trial follow-up automation sent the second reminder. `null` when not sent.
      */
-    second_followup_sent?: string | null;
+    second_followup_sent: string | null;
     /**
      * When the trial follow-up automation sent the message closing a lost trial. `null` when not sent.
      */
-    trial_lost_confirmation_sent?: string | null;
+    trial_lost_confirmation_sent: string | null;
     /**
      * Date and time of the booking's first session: for a trial, its first booked session; otherwise the class's first scheduled session. Empty when not known.
      */
-    __events__first_event?: string | null;
+    __events__first_event: string | null;
     /**
      * Currency of the booking's prices and payments (ISO 4217 code). `null` means the company's currency.
      */
-    currency?: string | null;
+    currency: string | null;
     /**
      * Participant's full name from the booking's extra fields.
      */
-    __extra_fields__full_name?: string | null;
+    __extra_fields__full_name: string | null;
     /**
      * Date the downpayment is due (`YYYY-MM-DD`). After it, once the downpayment is paid, `payment_status` moves to the `final_payment_*` values. `null` when there is no due date.
      */
-    downpayment_due?: string | null;
+    downpayment_due: string | null;
     /**
      * Date the customer was sent the retention offer (continuing into the following term). `null` when not sent.
      */
-    retention_notification_sent?: string | null;
+    retention_notification_sent: string | null;
     /**
      * Date a scheduled cancellation takes effect (`YYYY-MM-DD`). The booking keeps its current status until then. `null` when none is scheduled.
      */
-    status_change_scheduled_at?: string | null;
+    status_change_scheduled_at: string | null;
     /**
      * Status the booking moves to on `status_change_scheduled_at`; currently always `canceled`. `null` when no change is scheduled.
      */
-    scheduled_status?: string | null;
+    scheduled_status: string | null;
     /**
      * Date and time of the last session the trial participant is booked on. `null` when not known.
      */
-    trial_ends?: string | null;
+    trial_ends: string | null;
     /**
      * Last day of a grace period for paying (`YYYY-MM-DD`). Until then an unpaid booking has `payment_status` `awaiting_payment` instead of an unpaid status. `null` when there is no grace period.
      */
-    awaiting_payment_until?: string | null;
+    awaiting_payment_until: string | null;
     /**
      * What set `awaiting_payment_until`: `default` (the company's payment due rules, when the debt was created), `scheduled_payment` (a payment-plan instalment was charged) or `manual` (set by the company; only the company can replace or remove it). `null` when there is no grace period.
      */
-    awaiting_payment_source?: 'default' | 'scheduled_payment' | 'manual' | null | (string & {});
+    awaiting_payment_source: 'default' | 'scheduled_payment' | 'manual' | null | (string & {});
     /**
      * The company's note on a grace period it set by hand (`awaiting_payment_source` `manual`).
      */
-    awaiting_payment_note?: string | null;
+    awaiting_payment_note: string | null;
     /**
      * Name of the booking's active payment plan. `null` when it has none.
      */
-    __payment_schedules_templates__name?: string | null;
+    __payment_schedules_templates__name: string | null;
     /**
      * Date of the next instalment of the active payment plan still to be charged (`YYYY-MM-DD`). `null` when there is none.
      */
-    __calc__scheduled_payments__next_payment?: string | null;
+    __calc__scheduled_payments__next_payment: string | null;
     /**
      * When the booking was deleted. It can be restored for 30 days after that. `null` when it is not deleted.
      */
-    deleted_at?: string | null;
+    deleted_at: string | null;
     /**
      * The booking's status before it was deleted; restoring it returns to this status. `null` when it is not deleted.
      */
-    status_before_delete?: string | null;
+    status_before_delete: string | null;
     /**
      * When the booking last became unpaid (its `payment_status` moved to an unpaid status). `null` while it is not unpaid.
      */
-    __calc__unpaid_since?: string | null;
+    __calc__unpaid_since: string | null;
     /**
      * Posting date of the most recent money received for the booking. `null` when nothing has been received.
      */
-    __calc__payments__last_received_at?: string | null;
+    __calc__payments__last_received_at: string | null;
     /**
      * Zooza's built-in cancellation reason, as a code: `not_paid_default`, `dissatisfied_default`, `schedule_or_logistics_default`, `personal_default`, `price_default`, `other_default`, `admin_correction_default`, `automation_unpaid` (cancelled automatically for not paying) or `network_transfer`. `null` when the company's own reason was used (`cancellation_reason_id`) or the booking is not cancelled.
      */
-    cancellation_reason?: 'not_paid_default' | 'dissatisfied_default' | 'schedule_or_logistics_default' | 'personal_default' | 'price_default' | 'other_default' | 'admin_correction_default' | 'automation_unpaid' | 'network_transfer' | null | (string & {});
+    cancellation_reason: 'not_paid_default' | 'dissatisfied_default' | 'schedule_or_logistics_default' | 'personal_default' | 'price_default' | 'other_default' | 'admin_correction_default' | 'automation_unpaid' | 'network_transfer' | null | (string & {});
     /**
      * `active` or `terminated`. `terminated`: Zooza stopped reminding the customer to book sessions because they did not react to the reminders. Separate from the customer's own choice in `notify_about_upcoming_events`.
      */
-    nudge_state?: string | null;
+    nudge_state: string | null;
     /**
      * Reporting category of the cancellation: `not_paid`, `dissatisfied`, `schedule_or_logistics`, `personal`, `price`, `other`, `admin_correction` (a correction by the company, not churn), `transfer` (moved to another company of the network) or `unknown` (cancelled before categories existed). The API returns the code; translate it for display. `null` when the booking is not cancelled.
      */
@@ -731,83 +731,83 @@ export type RegistrationDetail = {
      * When the booking was cancelled. `null` when it is not cancelled.
      */
     canceled_at?: string | null;
-    utm_source?: string | null;
-    utm_medium?: string | null;
-    utm_campaign?: string | null;
-    utm_term?: string | null;
-    utm_content?: string | null;
+    utm_source: string | null;
+    utm_medium: string | null;
+    utm_campaign: string | null;
+    utm_term: string | null;
+    utm_content: string | null;
     /**
      * The company's own cancellation reason used. `null` when a built-in reason was used (`cancellation_reason`) or the booking is not cancelled.
      */
-    cancellation_reason_id?: number | null;
+    cancellation_reason_id: number | null;
     /**
      * The user who cancelled the booking or scheduled its cancellation. `null` when it was cancelled automatically or is not cancelled.
      */
-    canceled_by_user_id?: number | null;
+    canceled_by_user_id: number | null;
     /**
      * Whether the customer gets automatic emails about the booking's sessions, such as the session reminder.
      */
-    notify?: boolean;
+    notify: boolean;
     /**
      * Whether the customer gets the emails listing the class's upcoming sessions. The customer's own choice.
      */
-    notify_about_upcoming_events?: boolean;
+    notify_about_upcoming_events: boolean;
     /**
      * Whether the customer wants the invoice issued to a business. The business details are in `extra_fields` (`business_name`, `business_id`, `tax_id`, `vat`, `business_address`).
      */
-    business_order?: boolean;
+    business_order: boolean;
     /**
      * When `true` and `notify_alternate_email` is set, notifications go to the alternative address instead of the customer's email.
      */
-    notify_alternate_email_only?: boolean;
+    notify_alternate_email_only: boolean;
     /**
      * Whether the guest (`guest_id`) receives the booking's notifications.
      */
-    __calc__guest_notify?: boolean;
+    __calc__guest_notify: boolean;
     /**
      * Whether a payment card is saved on the booking, so payment-plan instalments can be charged automatically without the customer.
      */
-    offline_charge_available?: boolean;
+    offline_charge_available: boolean;
     /**
      * Whether the trial follow-up automation (booking link and reminders) still runs for this booking. `false` once it has finished or was switched off.
      */
-    process_course_trial_automation?: boolean;
+    process_course_trial_automation: boolean;
     /**
      * Whether the booking is in retention: the customer has been, or is about to be, offered a place in the following term and has not decided yet.
      */
-    in_retention?: boolean;
+    in_retention: boolean;
     /**
      * Whether the booking is enrolled in one or more blocks of the class (parts of the term that can be booked separately).
      */
-    __calc__has_segments?: boolean;
+    __calc__has_segments: boolean;
     /**
      * Whether the booking has an active payment plan.
      */
-    __calc__has_payment_schedule?: boolean;
+    __calc__has_payment_schedule: boolean;
     /**
      * Whether the booking has ever had a payment plan, active or stopped.
      */
-    __calc__has_any_payment_schedule?: boolean;
+    __calc__has_any_payment_schedule: boolean;
     /**
      * Exempts the make-up credits earned on this booking from the company's rules that limit who may book a make-up session online (only paid bookings; only clients enrolled in a current or upcoming class). `true`: the client can use those credits even when a rule would refuse them. `false`: the company's rules apply.
      */
-    replacement_rules_exempt?: boolean;
+    replacement_rules_exempt: boolean;
     /**
      * Price of the booking when it was made, without fees (for a trial, the price of one session). For reference only: what is owed is in `__calc__debt`. In the booking's currency (`currency`).
      */
-    value?: number;
+    value: number;
     /**
      * Total owed for the booking: all charges less discounts, including amounts deferred to a later date (such as the rest after a downpayment). Negative, or `0` when nothing is owed. Additional sessions are not included (see `__calc__additional_debt`). In the booking's currency (`currency`).
      */
-    __calc__debt?: number;
+    __calc__debt: number;
     /**
      * Total money received for the booking (online payments, bank transfers, direct debits and payments the company recorded), less refunds, including money moved in from bookings it pays for. Positive. In the booking's currency (`currency`).
      */
-    __calc__paid?: number;
+    __calc__paid: number;
     /**
      * `__calc__paid` plus `__calc__debt`: negative while money is still owed, `0` when settled, positive when overpaid. Additional sessions are not included (see `__calc__additional_balance`). In the booking's currency (`currency`).
      */
-    __calc__balance?: number;
+    __calc__balance: number;
     /**
      * Charges for the booking itself (programme or class price, payment-plan instalments and products), before discounts and without the registration fee. Negative. In the booking's currency (`currency`).
      */
@@ -819,27 +819,27 @@ export type RegistrationDetail = {
     /**
      * Exchange rate from the company's currency to the booking's `currency`, fixed when the booking was made (booking price = company price x rate). `0` or `1` when the booking is in the company's currency.
      */
-    currency_rate?: number;
+    currency_rate: number;
     /**
      * Downpayment the customer pays first; `0` when there is none. It decides the `downpayment_*` and `final_payment_*` values of `payment_status`. In the booking's currency (`currency`).
      */
-    downpayment?: number;
+    downpayment: number;
     /**
      * Sum of the payment-plan instalments not charged yet. Negative; `0` when none are left. In the booking's currency (`currency`).
      */
-    __calc__scheduled_debt?: number;
+    __calc__scheduled_debt: number;
     /**
      * Total value of the booking: `__calc__debt` plus the payment-plan instalments not charged yet. Negative when something is owed or due. In the booking's currency (`currency`).
      */
-    __calc__current_value?: number;
+    __calc__current_value: number;
     /**
      * Owed for additional sessions booked on top of the enrolment, kept apart from `__calc__debt`. Negative, or `0` when nothing is owed. In the booking's currency (`currency`).
      */
-    __calc__additional_debt?: number;
+    __calc__additional_debt: number;
     /**
      * Additional-session debt still uncovered after the booking's other debt is paid: money paid beyond `__calc__debt` covers it first. Negative while some is uncovered, `0` otherwise. In the booking's currency (`currency`).
      */
-    __calc__additional_balance?: number;
+    __calc__additional_balance: number;
     extra_fields?: RegistrationExtraFields;
     role?: UserRole;
     /**
@@ -910,456 +910,456 @@ export type RegistrationExtraFields = {
     /**
      * Id of the booking's extra fields record. `0` when nothing has been saved for the booking yet.
      */
-    id?: number;
+    id: number;
     /**
      * The registration these answers belong to (`GET /v3/registrations/{ID}`).
      */
-    registration_id?: number;
+    registration_id: number;
     /**
      * Participant's date of birth (`YYYY-MM-DD`). `0000-00-00` or `null` when not given.
      */
-    dob?: string | null;
+    dob: string | null;
     /**
      * Participant's full name. Empty or `null` when not given.
      */
-    full_name?: string | null;
+    full_name: string | null;
     /**
      * Buyer's address as one line of text. When it was entered in parts, they are in `address_structured`.
      */
-    address?: string | null;
+    address: string | null;
     /**
      * Name of the business to invoice. Used when the registration's `business_order` is `true`.
      */
-    business_name?: string | null;
+    business_name: string | null;
     /**
      * Address of the business to invoice.
      */
-    business_address?: string | null;
+    business_address: string | null;
     /**
      * Registration number of the business to invoice.
      */
-    business_id?: string | null;
+    business_id: string | null;
     /**
      * Tax identification number of the business to invoice.
      */
-    tax_id?: string | null;
+    tax_id: string | null;
     /**
      * VAT number of the business to invoice.
      */
-    vat?: string | null;
+    vat: string | null;
     /**
      * When the extra fields were first saved.
      */
-    created?: string | null;
+    created: string | null;
     /**
      * When the extra fields were last changed.
      */
-    updated?: string | null;
+    updated: string | null;
     /**
      * Participant's personal identification number (for example a national ID or birth number).
      */
-    identification_number?: string | null;
+    identification_number: string | null;
     /**
      * Answer to the programme's custom extra field 1: the field whose `column_name` is `extra_field_1` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    extra_field_1?: string | null;
+    extra_field_1: string | null;
     /**
      * Answer to the programme's custom extra field 2: the field whose `column_name` is `extra_field_2` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    extra_field_2?: string | null;
+    extra_field_2: string | null;
     /**
      * Answer to the programme's custom extra field 3: the field whose `column_name` is `extra_field_3` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    extra_field_3?: string | null;
+    extra_field_3: string | null;
     /**
      * Answer to the programme's custom extra field 4: the field whose `column_name` is `extra_field_4` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    extra_field_4?: string | null;
+    extra_field_4: string | null;
     /**
      * Answer to the programme's custom extra field 5: the field whose `column_name` is `extra_field_5` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    extra_field_5?: string | null;
+    extra_field_5: string | null;
     /**
      * Answer to the programme's custom extra field 6: the field whose `column_name` is `extra_field_6` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    extra_field_6?: string | null;
+    extra_field_6: string | null;
     /**
      * Answer to the programme's custom extra field 7: the field whose `column_name` is `extra_field_7` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    extra_field_7?: string | null;
+    extra_field_7: string | null;
     /**
      * Answer to the programme's custom extra field 8: the field whose `column_name` is `extra_field_8` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    extra_field_8?: string | null;
+    extra_field_8: string | null;
     /**
      * Answer to the programme's custom extra field 9: the field whose `column_name` is `extra_field_9` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    extra_field_9?: string | null;
+    extra_field_9: string | null;
     /**
      * Answer to the programme's custom extra field 10: the field whose `column_name` is `extra_field_10` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    extra_field_10?: string | null;
+    extra_field_10: string | null;
     /**
      * Answer to the programme's custom extra field 11: the field whose `column_name` is `extra_field_11` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    extra_field_11?: string | null;
+    extra_field_11: string | null;
     /**
      * Answer to the programme's custom extra field 12: the field whose `column_name` is `extra_field_12` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    extra_field_12?: string | null;
+    extra_field_12: string | null;
     /**
      * Answer to the programme's custom extra field 13: the field whose `column_name` is `extra_field_13` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    extra_field_13?: string | null;
+    extra_field_13: string | null;
     /**
      * Answer to the programme's custom extra field 14: the field whose `column_name` is `extra_field_14` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    extra_field_14?: string | null;
+    extra_field_14: string | null;
     /**
      * Answer to the programme's custom extra field 15: the field whose `column_name` is `extra_field_15` in the programme's `extra_fields` (`GET /v3/courses/{ID}`), which holds its label and type. Stored as text; `null` when not answered.
      */
-    extra_field_15?: string | null;
+    extra_field_15: string | null;
     /**
      * Participant's citizenship as a two-letter country code (for example `SK`).
      */
-    citizenship?: string | null;
+    citizenship: string | null;
     /**
      * Buyer's address in parts: `address_1`, `address_2`, `city`, `zip`, `region` and `country`. `[]` when not given.
      */
-    address_structured?: unknown;
+    address_structured: unknown;
 };
 
 export type Programme = {
-    id?: Id;
-    company_id?: CompanyId;
+    id: Id;
+    company_id: CompanyId;
     /**
      * Minimum number of people one booking form must include. `1` unless the programme allows booking several people at once.
      */
-    registration_slots_min?: number;
+    registration_slots_min: number;
     /**
      * Maximum number of people one booking form can include. `1` unless the programme allows booking several people at once (for example a parent booking twins).
      */
-    registration_slots_max?: number;
+    registration_slots_max: number;
     /**
      * Maximum number of make-up sessions one booking can use, on top of any extra limit granted on the booking itself. `0` = no limit.
      */
-    replacements_limit?: number;
+    replacements_limit: number;
     /**
      * Id of the email template sent as the booking confirmation for this programme. `0` or `null` = the company's standard booking confirmation.
      */
-    custom_email?: number;
+    custom_email: number;
     /**
      * Id of the email template used for session reminders for this programme. `0` or `null` = the company's standard session reminder.
      */
-    custom_email_event_notification?: number;
+    custom_email_event_notification: number;
     /**
      * Number of hours before a class starts when it stops being offered on the booking form. Applies only when `late_registrations` is `disabled`.
      */
-    hide_before?: number;
+    hide_before: number;
     /**
      * With `flexible_replacements_limit` on, the number of sessions that `replacements_limit` applies to (for example 3 make-up sessions for every 5 sessions).
      */
-    replacements_limit_per_events?: number;
+    replacements_limit_per_events: number;
     /**
      * Deprecated: use `events_budget`, which holds the same value.
      *
      * @deprecated
      */
-    billable_events?: number;
+    billable_events: number;
     /**
      * Session budget: the number of sessions a class of this programme is planned to deliver, for classes that set none of their own. `0` = not set. It does not affect any price: what is charged is decided by each session's `billable`.
      */
-    events_budget?: number;
+    events_budget: number;
     /**
      * Number of days, counted from the end of the class (see `replacement_time_limit_type`), within which clients can use their make-up sessions. `0` = the company's general make-up expiry applies.
      */
-    replacement_time_limit?: number;
+    replacement_time_limit: number;
     /**
      * Id of the email signature added to emails sent for this programme. `0` = the company's default signature.
      */
-    default_email_signature?: number;
+    default_email_signature: number;
     /**
      * Id of the email template sent to confirm a lead collection booking (a booking into a class with no session dates). `0` or `null` = the company's standard template.
      */
-    custom_email_lead?: number;
+    custom_email_lead: number;
     /**
      * Constant symbol (a Czech and Slovak bank payment code) used in QR-code payment instructions.
      */
-    constant_symbol?: number;
+    constant_symbol: number;
     /**
      * Specific symbol (a Czech and Slovak bank payment code) used in QR-code payment instructions.
      */
-    specific_symbol?: number;
+    specific_symbol: number;
     /**
      * Limit on the sessions offered for a trial: a number of days ahead when `trial_events_limit_type` is `date`, a number of sessions when it is `count`. Not used when the type is `none`.
      */
-    trial_events_limit?: number;
+    trial_events_limit: number;
     /**
      * Number of days for the down payment deadline: days before the programme starts or days after the booking was created, depending on `downpayment_due_type`.
      */
-    downpayment_due_days?: number;
+    downpayment_due_days: number;
     /**
      * Number of days before a class ends when its clients are emailed about continuing (auto-enrolment). Used when `retention_type` is not `none`.
      */
-    retention_notify_days_before?: number;
+    retention_notify_days_before: number;
     /**
      * Number of bookings in the programme, in any status except deleted.
      */
-    __calc__registrations_count?: number;
+    __calc__registrations_count: number;
     /**
      * Number of classes in the programme, excluding deleted ones.
      */
-    __calc__schedules_count?: number;
+    __calc__schedules_count: number;
     /**
      * Minimum age, in months, allowed to book, derived from the date-of-birth extra field's age limit. `0` = no minimum.
      */
-    __calc__min_age?: number;
+    __calc__min_age: number;
     /**
      * Maximum age, in months, allowed to book, derived from the date-of-birth extra field's age limit. `2000` when the limit sets no maximum; `0` when no age limit was ever set.
      */
-    __calc__max_age?: number;
+    __calc__max_age: number;
     /**
      * Length of a multi-session trial (`free_time_trial`, `paid_time_trial`): days or sessions, depending on `trial_length_type`.
      */
-    trial_length?: number;
+    trial_length: number;
     /**
      * Display order of the programme for clients: programmes are sorted alphabetically, and a higher priority (0 to 1000) moves the programme up the list. Default `0`.
      */
-    priority?: number;
+    priority: number;
     /**
      * Number of days a client whose class ended keeps seeing the auto-enrolment offer in their client profile. `0` = the default of 30 days.
      */
-    retention_days?: number;
+    retention_days: number;
     /**
      * Register now, start later: the maximum number of days after the earliest available date that a client may choose as their start. `0` = clients cannot choose a later start.
      */
-    delayed_start_max_days?: number;
+    delayed_start_max_days: number;
     /**
      * Maximum number of additional sessions one booking can buy. `0` = no limit.
      */
-    additional_sessions_limit?: number;
+    additional_sessions_limit: number;
     /**
      * Number of days a client has to pay for an additional session when `additional_session_payment_mode` is `enforced`. Only sessions starting at least this many days ahead can be booked.
      */
-    additional_session_payment_deadline_days?: number;
+    additional_session_payment_deadline_days: number;
     /**
      * Size of the reschedule window in `reschedule_window_unit`: 1 to 365 days, or 1 to 12 months. Default `30`.
      */
-    reschedule_window_value?: number;
+    reschedule_window_value: number;
     /**
      * Turns on priority registration: eligible returning clients can book before a class opens to everyone. See `priority_registration_offset`, `priority_registration_public_offset` and `priority_registration_audience`.
      */
-    priority_registration?: boolean;
+    priority_registration: boolean;
     /**
      * With priority registration, keeps the class offered in a returning client's profile after they booked, so the same account can book more people (for example a parent booking several children).
      */
-    priority_registration_allow_multiple?: boolean;
+    priority_registration_allow_multiple: boolean;
     /**
      * Turns on payment in cash and by bank transfer.
      */
-    cash?: boolean;
+    cash: boolean;
     /**
      * Turns on online card payment, through `online_card_provider`.
      */
-    online_card?: boolean;
+    online_card: boolean;
     /**
      * Turns on online bank transfer, through `online_transfer_provider`.
      */
-    online_transfer?: boolean;
+    online_transfer: boolean;
     /**
      * Turns on payment by direct debit, through `direct_debit_provider`.
      */
-    direct_debit?: boolean;
+    direct_debit: boolean;
     /**
      * Shows the programme in the catalogue of programmes on the company's website.
      */
-    public?: boolean;
+    public: boolean;
     /**
      * Archives the programme: it is listed only among archived programmes.
      */
-    archive?: boolean;
+    archive: boolean;
     /**
      * Allows online booking into the programme through the booking widget. When `false`, none of its classes can be booked online.
      */
-    online_registration?: boolean;
+    online_registration: boolean;
     /**
      * Sends clients a provisional feedback request while the class is running, once they have attended more than four sessions. Programmes booked for the full duration only.
      */
-    feedback_during_course?: boolean;
+    feedback_during_course: boolean;
     /**
      * Sends clients a feedback request after the class has ended.
      */
-    feedback_after_course?: boolean;
+    feedback_after_course: boolean;
     /**
      * Hides a class from the booking form once it is full.
      */
-    hide_if_full?: boolean;
+    hide_if_full: boolean;
     /**
      * Allows make-up sessions: clients who miss a session can attend another one instead. Programmes booked for the full duration only.
      */
-    allow_replacements?: boolean;
+    allow_replacements: boolean;
     /**
      * Allows tailored make-up sessions: instead of picking an existing session, the client proposes a time based on the instructor's working hours and availability.
      */
-    allow_custom_replacements?: boolean;
+    allow_custom_replacements: boolean;
     /**
      * Confirms a tailored make-up session automatically when the instructor is free at the proposed time. When `false`, the instructor approves or declines each request.
      */
-    auto_approve_custom_replacements?: boolean;
+    auto_approve_custom_replacements: boolean;
     /**
      * Lets clients join the waiting list of a full session as a make-up session.
      */
-    allow_replacements_waitlist?: boolean;
+    allow_replacements_waitlist: boolean;
     /**
      * Emails clients on the waiting list automatically when a place becomes available. Single-session programmes.
      */
-    auto_waitlist_notification?: boolean;
+    auto_waitlist_notification: boolean;
     /**
      * Adds the programme's extra fields (see `extra_fields`) to the booking form.
      */
-    use_extra_fields?: boolean;
+    use_extra_fields: boolean;
     /**
      * Marks the programme as being for children, which changes some booking form wording (for example "Parent's name" instead of "Name").
      */
-    for_children?: boolean;
+    for_children: boolean;
     /**
      * Emails clients a reminder the day before each session.
      */
-    event_notification?: boolean;
+    event_notification: boolean;
     /**
      * Gives the client back their make-up entitlement when they cancel a booked make-up session. When `false`, a cancelled make-up session is lost.
      */
-    allow_replacement_cancellation?: boolean;
+    allow_replacement_cancellation: boolean;
     /**
      * Make-up sessions are assigned by an administrator: clients can still cancel a missed session, but cannot pick or change the make-up date themselves. Has effect only while `allow_replacements` is on.
      */
-    admin_managed_replacements?: boolean;
+    admin_managed_replacements: boolean;
     /**
      * Emails clients the day before about sessions available for booking. Pay-as-you-go programmes.
      */
-    upcoming_events_notification?: boolean;
+    upcoming_events_notification: boolean;
     /**
      * Lets clients of linked partner companies use make-up sessions in this programme. Which companies and sessions is set in `replacements_settings_other_companies`.
      */
-    allow_replacements_from_other_companies?: boolean;
+    allow_replacements_from_other_companies: boolean;
     /**
      * When `true`, a client booking a class that offers payment plans must choose one. When `false` and only one plan is offered, choosing it is optional.
      */
-    payment_schedule_is_mandatory?: boolean;
+    payment_schedule_is_mandatory: boolean;
     /**
      * Lets clients use unused make-up session credits as a discount when booking a programme. Credits used this way are lost as make-up sessions.
      */
-    allow_using_replacement_credits_as_discount?: boolean;
+    allow_using_replacement_credits_as_discount: boolean;
     /**
      * Applies `replacements_limit` per block of `replacements_limit_per_events` sessions instead of per booking, which suits classes that may be extended with more sessions.
      */
-    flexible_replacements_limit?: boolean;
+    flexible_replacements_limit: boolean;
     /**
      * Lets clients change an already booked make-up session. When `false` they can still cancel it.
      */
-    allow_reschedule_of_replacements?: boolean;
+    allow_reschedule_of_replacements: boolean;
     /**
      * Limits client rescheduling to once per session. Rescheduling by instructors or administrators does not count.
      */
-    limit_reschedule_to_once?: boolean;
+    limit_reschedule_to_once: boolean;
     /**
      * When `true`, instructors, external instructors and receptionists must also stay within the reschedule window and `reschedule_max_days_ahead` when they move a session (approving a client's reschedule request, changing a session's date, or cancelling it with a replacement date). Owners, assistants and main instructors are never limited. Default `false`.
      */
-    enforce_reschedule_window_on_trainers?: boolean;
+    enforce_reschedule_window_on_trainers: boolean;
     /**
      * When several people are booked at once, the debt of the other bookings moves to the first booking, and any payment plan is created on the first booking only. The person booking gets one payment reference and one confirmation email.
      */
-    payments_managed_by_buyer?: boolean;
+    payments_managed_by_buyer: boolean;
     /**
      * Tracks attendance. When `false`, make-up sessions and session reminders are not available. Programmes booked for the full duration.
      */
-    track_attendance?: boolean;
+    track_attendance: boolean;
     /**
      * With payment in instalments, charges a full instalment together with the first, prorated one. When `false`, only the prorated amount is charged first.
      */
-    force_full_first_installment?: boolean;
+    force_full_first_installment: boolean;
     /**
      * Keeps the place a trial client used until they book the full programme or the trial is marked lost. Not applicable when `trial_events_capacity` is `extra_capacity`.
      */
-    reserve_seat_for_trial_attendees?: boolean;
+    reserve_seat_for_trial_attendees: boolean;
     /**
      * Whether the owner has marked the programme as published on their website, a step of the programme setup checklist. Does not affect booking.
      */
-    widgets_published?: boolean;
+    widgets_published: boolean;
     /**
      * Lets clients reschedule their sessions themselves, within the instructor's working hours.
      */
-    allow_rescheduling_of_events?: boolean;
+    allow_rescheduling_of_events: boolean;
     /**
      * Approves client requests to reschedule a session automatically. When `false`, the instructor approves or rejects each request.
      */
-    auto_approve_rescheduled_events?: boolean;
+    auto_approve_rescheduled_events: boolean;
     /**
      * Offers every newly created class of the programme for trials. Can be changed per class.
      */
-    automatically_add_schedules_to_trial?: boolean;
+    automatically_add_schedules_to_trial: boolean;
     /**
      * Offers every newly created class of the programme to clients in auto-enrolment. Can be changed per class.
      */
-    automatically_add_schedules_to_retention?: boolean;
+    automatically_add_schedules_to_retention: boolean;
     /**
      * Asks clients for a Google review after they book.
      */
-    reviews_after_registration?: boolean;
+    reviews_after_registration: boolean;
     /**
      * Asks clients for a Google review after their first attended session.
      */
-    reviews_after_first_session?: boolean;
+    reviews_after_first_session: boolean;
     /**
      * Asks clients for a Google review after their class has ended.
      */
-    reviews_after_class_ended?: boolean;
+    reviews_after_class_ended: boolean;
     /**
      * Lets clients buy additional sessions, on top of those their booking covers, from their client profile. Programmes booked for the full duration only.
      */
-    allow_additional_sessions?: boolean;
+    allow_additional_sessions: boolean;
     /**
      * When a client cancels an additional session, offers a discount code instead of a refund.
      */
-    allow_cancellation_discount?: boolean;
+    allow_cancellation_discount: boolean;
     /**
      * Direct debit provider: `manual` (mandates managed by the company, SEPA), `go_cardless` (GoCardless) or `fastpay` (FastPay, UK BACS).
      */
-    direct_debit_provider?: 'manual' | 'go_cardless' | 'fastpay' | null | (string & {});
+    direct_debit_provider: 'manual' | 'go_cardless' | 'fastpay' | null | (string & {});
     /**
      * Online card payment provider: `stripe` (Stripe via Zooza), `stripe_connect` (the company's own Stripe account), `global_payments` (Global Payments), `gp_webpay` (GP webpay), `tatra_banka` (Tatra Banka via Zooza, Slovakia) or `tatra_banka_cz` (Tatra Banka via Zooza, Czech Republic). Which ones a company can use depends on its region.
      */
-    online_card_provider?: 'stripe' | 'stripe_connect' | 'global_payments' | 'gp_webpay' | 'tatra_banka' | 'tatra_banka_cz' | null | (string & {});
+    online_card_provider: 'stripe' | 'stripe_connect' | 'global_payments' | 'gp_webpay' | 'tatra_banka' | 'tatra_banka_cz' | null | (string & {});
     /**
      * Online bank transfer provider.
      */
-    online_transfer_provider?: 'besteron' | null | (string & {});
+    online_transfer_provider: 'besteron' | null | (string & {});
     /**
      * When the programme was created.
      */
-    created?: string | null;
+    created: string | null;
     /**
      * Programme name, shown to clients in the booking form.
      */
-    name?: string | null;
+    name: string | null;
     /**
      * Address of a web page where clients can find out more about the programme.
      */
-    url?: string | null;
+    url: string | null;
     /**
      * Extra fields are required for:
      * - all: Every person
      * - other: Every person but registrant (first person)
      *
      */
-    get_extra_fields_from?: 'all' | 'other' | null | (string & {});
+    get_extra_fields_from: 'all' | 'other' | null | (string & {});
     /**
      * Basic fields ( First name, last name, email, phone ) are required for:
      * - all: Every person
      * - registrant: Just first person
      *
      */
-    get_basic_fields_from?: 'all' | 'registrant' | null | (string & {});
+    get_basic_fields_from: 'all' | 'registrant' | null | (string & {});
     /**
      * How clients book the programme:
      * - `full2`: booking for the full duration; the client is enrolled in every session of the class. Make-up sessions, trials and instalments are available.
@@ -1367,15 +1367,15 @@ export type Programme = {
      * - `single`: a one-off event with one session.
      *
      */
-    registration_type?: 'full2' | 'open' | 'single' | null | (string & {});
+    registration_type: 'full2' | 'open' | 'single' | null | (string & {});
     /**
      * Kind of programme: `course` (a programme with instructors and sessions), `event` (sessions with speakers or lectures), `online_event` (online sessions with speakers or lectures) or `photography`.
      */
-    course_type?: 'course' | 'event' | 'online_event' | 'photography' | null | (string & {});
+    course_type: 'course' | 'event' | 'online_event' | 'photography' | null | (string & {});
     /**
      * Programme description, also shown during online booking.
      */
-    description?: string | null;
+    description: string | null;
     /**
      * What happens to bookings made after a class has started:
      * - `disabled`: not allowed.
@@ -1383,55 +1383,55 @@ export type Programme = {
      * - `auto_approve`: the booking is confirmed automatically, priced according to `aliquot_settings`.
      *
      */
-    late_registrations?: 'disabled' | 'confirmation_required' | 'auto_approve' | null | (string & {});
+    late_registrations: 'disabled' | 'confirmation_required' | 'auto_approve' | null | (string & {});
     /**
      * Custom label of the note field on the booking form. Empty = the default label.
      */
-    custom_label_note?: string | null;
+    custom_label_note: string | null;
     /**
      * Custom label of the first name field on the booking form. Empty = the default label.
      */
-    custom_label_first_name?: string | null;
+    custom_label_first_name: string | null;
     /**
      * Custom label of the last name field on the booking form. Empty = the default label.
      */
-    custom_label_last_name?: string | null;
+    custom_label_last_name: string | null;
     /**
      * Custom label of the email field on the booking form. Empty = the default label.
      */
-    custom_label_email?: string | null;
+    custom_label_email: string | null;
     /**
      * Custom label of the phone field on the booking form. Empty = the default label.
      */
-    custom_label_phone?: string | null;
+    custom_label_phone: string | null;
     /**
      * Only bookings created after this date are sent feedback requests. `null` = no feedback requests are sent.
      */
-    collect_feedback_start?: string | null;
+    collect_feedback_start: string | null;
     /**
      * Clients who booked before this date are not asked for a Google review.
      */
-    collect_reviews_start?: string | null;
+    collect_reviews_start: string | null;
     /**
      * IBAN shown in bank-transfer payment instructions for this programme, copied from its invoice profile or, without one, from the company. See also `billing`.
      */
-    iban?: string | null;
+    iban: string | null;
     /**
      * Account holder name for `iban`, copied with it.
      */
-    iban_account_holder?: string | null;
+    iban_account_holder: string | null;
     /**
      * SWIFT (BIC) code for `iban`.
      */
-    swift?: string | null;
+    swift: string | null;
     /**
      * Colour of the programme in calendars, as a colour name (for example `nicoll_blue`).
      */
-    color?: string | null;
+    color: string | null;
     /**
      * Whether `replacement_time_limit` counts the days before (`before`) or after (`after`) the end of the class.
      */
-    replacement_time_limit_type?: 'before' | 'after' | null | (string & {});
+    replacement_time_limit_type: 'before' | 'after' | null | (string & {});
     /**
      * How the price of a programme paid in instalments works:
      * - `course_fee`: term payment; the price is the session price (`unit_price`) times the sessions left in the class, split into instalments.
@@ -1439,11 +1439,11 @@ export type Programme = {
      * - `legacy`: the older pricing model, based on `price`.
      *
      */
-    price_type?: 'legacy' | 'course_fee' | 'membership' | null | (string & {});
+    price_type: 'legacy' | 'course_fee' | 'membership' | null | (string & {});
     /**
      * Pattern for generating direct debit mandate references, built from tokens. `direct_debit_mandate_id_rules.tokens` lists the tokens and their meaning.
      */
-    direct_debit_mandate_id_format?: string | null;
+    direct_debit_mandate_id_format: string | null;
     /**
      * How the price of a booking made after the class started is calculated:
      * - `automatic`: from the number of sessions left in the class.
@@ -1452,15 +1452,15 @@ export type Programme = {
      * - `full_price`: always the full price.
      *
      */
-    aliquot_settings?: 'automatic' | 'automatic_days' | 'no_value' | 'full_price' | null | (string & {});
+    aliquot_settings: 'automatic' | 'automatic_days' | 'no_value' | 'full_price' | null | (string & {});
     /**
      * How clients pay for the programme: `one_off` (in one payment) or `installments` (in scheduled payments, see `price_type`).
      */
-    money_collection?: 'one_off' | 'installments' | null | (string & {});
+    money_collection: 'one_off' | 'installments' | null | (string & {});
     /**
      * Which places trial clients can take: `all` (any free place in the class) or `extra_capacity` (only the extra capacity set on the class).
      */
-    trial_events_capacity?: 'all' | 'extra_capacity' | null | (string & {});
+    trial_events_capacity: 'all' | 'extra_capacity' | null | (string & {});
     /**
      * What is offered to clients when their class ends (auto-enrolment):
      * - `none`: nothing.
@@ -1468,15 +1468,15 @@ export type Programme = {
      * - `duplicate_schedule`: for 1-to-1 classes, a copy of the current class is prepared for the next period.
      *
      */
-    retention_type?: 'none' | 'suggest_schedules' | 'duplicate_schedule' | null | (string & {});
+    retention_type: 'none' | 'suggest_schedules' | 'duplicate_schedule' | null | (string & {});
     /**
      * Message sent to clients when their class is ending and auto-enrolment is available.
      */
-    retention_message?: string | null;
+    retention_message: string | null;
     /**
      * How the sessions offered for a trial are limited: `none` (no limit), `date` (sessions within `trial_events_limit` days) or `count` (the first `trial_events_limit` sessions with free capacity).
      */
-    trial_events_limit_type?: 'none' | 'date' | 'count' | null | (string & {});
+    trial_events_limit_type: 'none' | 'date' | 'count' | null | (string & {});
     /**
      * Trial offered for the programme:
      * - `none`: no trial.
@@ -1487,34 +1487,34 @@ export type Programme = {
      * - `lead_collection`: the trial booking is created without a session; the company enrols the client into a trial session itself.
      *
      */
-    trial_type?: 'free_trial' | 'paid_trial' | 'lead_collection' | 'none' | 'free_time_trial' | 'paid_time_trial' | null | (string & {});
+    trial_type: 'free_trial' | 'paid_trial' | 'lead_collection' | 'none' | 'free_time_trial' | 'paid_time_trial' | null | (string & {});
     /**
      * Product code (SKU) the programme is reported under, one of the company's product codes. `null` when not set.
      */
-    code?: string | null;
+    code: string | null;
     /**
      * Currencies other than the company's standard one that clients can pay this programme in, each with its exchange `rate`.
      */
-    __calc__available_currencies?: Array<{
+    __calc__available_currencies: Array<{
         currency?: string;
         rate?: number;
     }> | null;
     /**
      * Down payment: `none`, `relative` (a percentage of the price, `downpayment_value`, capped at `downpayment_cap`) or `absolute` (a fixed amount, `downpayment_value`).
      */
-    downpayment?: 'none' | 'relative' | 'absolute' | null | (string & {});
+    downpayment: 'none' | 'relative' | 'absolute' | null | (string & {});
     /**
      * What the down payment deadline (`downpayment_due_days`) counts from: `before_course` (days before the programme starts) or `after_registration` (days after the booking was created).
      */
-    downpayment_due_type?: 'before_course' | 'after_registration' | null | (string & {});
+    downpayment_due_type: 'before_course' | 'after_registration' | null | (string & {});
     /**
      * Address of the booking form for this programme, on the company's default booking widget page. Empty when the company has no default booking widget page.
      */
-    __calc__registration_url?: string | null;
+    __calc__registration_url: string | null;
     /**
      * Unit of `trial_length`: `days` (the client is enrolled in available sessions for that many days after their first trial session) or `events` (that many sessions).
      */
-    trial_length_type?: 'days' | 'events' | null | (string & {});
+    trial_length_type: 'days' | 'events' | null | (string & {});
     /**
      * Booking options the booking form offers:
      * - `default`: the client chooses.
@@ -1524,27 +1524,27 @@ export type Programme = {
      * - `trials_and_segments_only`: trials or blocks, if available.
      *
      */
-    registration_display_mode?: 'default' | 'full_course_only' | 'trials_only' | 'segments_only' | 'trials_and_segments_only' | null | (string & {});
+    registration_display_mode: 'default' | 'full_course_only' | 'trials_only' | 'segments_only' | 'trials_and_segments_only' | null | (string & {});
     /**
      * Whether the programme runs group classes (`groups`) or 1-to-1 classes (`individuals`).
      */
-    target_audience?: 'groups' | 'individuals' | null | (string & {});
+    target_audience: 'groups' | 'individuals' | null | (string & {});
     /**
      * Direct debit scheme that follows from `direct_debit_provider`: `bacs` for `fastpay`, otherwise `sepa`.
      */
-    direct_debit_scheme?: 'sepa' | 'bacs' | null | (string & {});
+    direct_debit_scheme: 'sepa' | 'bacs' | null | (string & {});
     /**
      * How `reschedule_window_value` is counted when a client moves a session. `days` = the new date must be within that many days of the original date, earlier or later. `months` = any date from the start of that many months before the session's month to the end of that many months after it. Rescheduling by instructors or administrators is not limited. Default `days`.
      */
-    reschedule_window_unit?: 'days' | 'months' | null | (string & {});
+    reschedule_window_unit: 'days' | 'months' | null | (string & {});
     /**
      * Price of an additional session: `free`, `regular_unit_price` (the regular session price) or `custom` (`additional_session_unit_price`).
      */
-    additional_session_pricing_mode?: 'free' | 'regular_unit_price' | 'custom' | null | (string & {});
+    additional_session_pricing_mode: 'free' | 'regular_unit_price' | 'custom' | null | (string & {});
     /**
      * Whether paying for an additional session is enforced: `open` (the charge is added to the booking balance and the client keeps the session) or `enforced` (the client must pay within `additional_session_payment_deadline_days`, otherwise they are removed from the session and the charge is cancelled).
      */
-    additional_session_payment_mode?: 'open' | 'enforced' | null | (string & {});
+    additional_session_payment_mode: 'open' | 'enforced' | null | (string & {});
     /**
      * How clients pay for sessions they book online in a pay-as-you-go programme:
      * - `pass_first`: an entry pass while they have one, then payment.
@@ -1553,63 +1553,63 @@ export type Programme = {
      * - `both`: the client chooses for each session.
      *
      */
-    payment_mode?: 'pass_first' | 'passes_only' | 'payment_only' | 'both' | null | (string & {});
+    payment_mode: 'pass_first' | 'passes_only' | 'payment_only' | 'both' | null | (string & {});
     /**
      * When the programme was deleted. A deleted programme can still be loaded by id. `null` for a programme that is not deleted.
      */
-    deleted_at?: string | null;
+    deleted_at: string | null;
     /**
      * Price of one session. Used by pay-as-you-go programmes and by programmes paid in instalments.
      */
-    unit_price?: number;
+    unit_price: number;
     /**
      * Total price of the programme. Used when payment is collected in one go (`money_collection` = `one_off`) and by single-session programmes; with payment plans it is for reference only. `__calc__price` is the price actually applied.
      */
-    price?: number;
+    price: number;
     /**
      * Registration fee, charged when the booking is created and added to the programme price or the first scheduled payment.
      */
-    registration_fee?: number;
+    registration_fee: number;
     /**
      * Payment processing fee on `price` for cash and bank transfer payments, calculated from the company's fee rates when the price was last saved.
      */
-    __calc__fee_cash?: number;
+    __calc__fee_cash: number;
     /**
      * Payment processing fee on `price` for online card payments, calculated from the company's fee rates when the price was last saved. `0` when online payments are off.
      */
-    __calc__fee_online_card?: number;
+    __calc__fee_online_card: number;
     /**
      * Payment processing fee on `price` for online bank transfers, calculated from the company's fee rates when the price was last saved. `0` when online payments are off.
      */
-    __calc__fee_online_transfer?: number;
+    __calc__fee_online_transfer: number;
     /**
      * Payment processing fee on `price` for direct debit payments, calculated from the company's fee rates when the price was last saved. `0` when online payments are off.
      */
-    __calc__fee_direct_debit?: number;
+    __calc__fee_direct_debit: number;
     /**
      * Price applied to bookings, without the registration fee: `price` when payment is collected in one go, otherwise the session price (`unit_price`).
      */
-    __calc__price?: number;
+    __calc__price: number;
     /**
      * Down payment: a percentage of the price when `downpayment` is `relative`, a fixed amount when it is `absolute`.
      */
-    downpayment_value?: number;
+    downpayment_value: number;
     /**
      * Maximum down payment amount when `downpayment` is `relative`. `0` = no cap.
      */
-    downpayment_cap?: number;
+    downpayment_cap: number;
     /**
      * Price of one paid trial session. `0` = the regular session price (`unit_price`).
      */
-    unit_price_trial?: number;
+    unit_price_trial: number;
     /**
      * Price of one additional session when `additional_session_pricing_mode` is `custom`.
      */
-    additional_session_unit_price?: number;
+    additional_session_unit_price: number;
     /**
      * Where clients can use their make-up sessions: which programmes, billing periods and venues. Returned as an empty array `[]` when not set, which means no restriction.
      */
-    replacements_settings?: {
+    replacements_settings: {
         type?: string;
         courses?: Array<unknown> | string;
         billing_periods?: Array<unknown> | string;
@@ -1618,11 +1618,11 @@ export type Programme = {
     /**
      * Which sessions clients can book as additional sessions, in the same shape as `replacements_settings`. Returned as an empty array `[]` when not set.
      */
-    additional_sessions_settings?: unknown;
+    additional_sessions_settings: unknown;
     /**
      * Which linked partner companies, billing periods, venues and classes are open to make-up sessions from other companies (see `allow_replacements_from_other_companies`). Returned as an empty array `[]` when not set.
      */
-    replacements_settings_other_companies?: {
+    replacements_settings_other_companies: {
         type?: string;
         companies?: Array<unknown>;
         billing_periods?: Array<unknown> | string;
@@ -1632,61 +1632,98 @@ export type Programme = {
     /**
      * Filters for the classes offered to this programme's clients in auto-enrolment when `retention_type` is `suggest_schedules`: programmes (`courses`), billing periods, age and distance. Returned as an empty array `[]` when not set.
      */
-    retention_settings?: unknown;
+    retention_settings: unknown;
     /**
      * Who is eligible for priority registration: clients booked in the listed programmes (`courses`) or billing periods. Returned as an empty array `[]` when not set, which means no narrowing.
      */
-    priority_registration_audience?: unknown;
+    priority_registration_audience: unknown;
     /**
      * How the booking widget shows a class start date: an `Intl.DateTimeFormat` options object. `null` = the default format.
      */
-    schedule_start_date_format?: {
+    schedule_start_date_format: {
         [key: string]: unknown;
     } | null;
     /**
      * How the booking widget shows a class end date: an `Intl.DateTimeFormat` options object. `null` = the default format.
      */
-    schedule_end_date_format?: {
+    schedule_end_date_format: {
         [key: string]: unknown;
     } | null;
     /**
      * Rules a mandate reference must follow under `direct_debit_scheme`: `scheme`, `max_length`, allowed characters (`charset`), `no_leading_space`, `not_all_identical`, and the `tokens` usable in `direct_debit_mandate_id_format`.
      */
-    direct_debit_mandate_id_rules?: {
+    direct_debit_mandate_id_rules: {
         [key: string]: unknown;
     };
     /**
      * The same rules as `direct_debit_mandate_id_rules`, for every direct debit provider, keyed by provider.
      */
-    direct_debit_mandate_id_rules_by_provider?: {
+    direct_debit_mandate_id_rules_by_provider: {
         [key: string]: unknown;
     };
     /**
      * Number of days before the billing period starts (or the class starts, when the period has no start date) when priority registration opens. Resolved for each class. `null` when not set.
      */
-    priority_registration_offset?: number | null;
+    priority_registration_offset: number | null;
     /**
      * Number of days before the billing period starts (or the class starts) when a priority class opens to everyone. `null` = it never opens to the public.
      */
-    priority_registration_public_offset?: number | null;
+    priority_registration_public_offset: number | null;
     /**
      * Which programme setup steps the owner has answered: `{"version": 2, "answered": {...}}` with one boolean per step, or, for an older programme, `{"version": 1, ...}` with the six legacy checklist booleans.
      */
-    onboarding?: {
+    onboarding: {
         [key: string]: unknown;
     };
     /**
      * How many days before a session a client may start rescheduling it, 0 to 730. `0` = only on the day of the session. `null` = no limit. Default `30`.
      */
-    reschedule_max_days_ahead?: number | null;
+    reschedule_max_days_ahead: number | null;
     /**
      * Returned as stored.
      */
     schedule_defaults?: unknown;
     /**
+     * Only on programmes that offer other currencies, and only in lists: each currency clients can pay in, with its rate and billing profile. Left out when there are none; `__calc__available_currencies` is the short form every programme carries.
+     */
+    available_currencies?: Array<{
+        /**
+         * Id of the currency setting.
+         */
+        id?: number;
+        /**
+         * The programme.
+         */
+        course_id?: number;
+        /**
+         * Id of the company.
+         */
+        company_id?: number;
+        /**
+         * The billing profile bookings in this currency are invoiced from; `0` for the default one.
+         */
+        invoice_profile_id?: number;
+        /**
+         * ISO 4217 code of the currency.
+         */
+        currency?: string;
+        /**
+         * Exchange rate from the programme's standard currency.
+         */
+        rate?: number;
+        /**
+         * When the currency was added (`YYYY-MM-DD HH:MM:SS`).
+         */
+        created?: string;
+        /**
+         * When it was last changed (`YYYY-MM-DD HH:MM:SS`).
+         */
+        modified?: string;
+    }>;
+    /**
      * Extra fields (custom booking form fields): one entry for every field type Zooza offers, set up on this programme or not, in form order. `active` says whether a field is on the booking form; the form shows them only while `use_extra_fields` is on.
      */
-    extra_fields?: Array<ExtraField>;
+    extra_fields: Array<ExtraField>;
     /**
      * Detail endpoint only.
      */
@@ -1714,69 +1751,69 @@ export type Programme = {
 };
 
 export type Class = {
-    company_id?: CompanyId;
-    id?: Id;
+    company_id: CompanyId;
+    id: Id;
     /**
      * Id of the programme the class belongs to.
      */
-    course_id?: number;
+    course_id: number;
     /**
      * Start time of the class's first scheduled session, in minutes after midnight (e.g. `540` = 09:00). `0` when the class has no scheduled sessions.
      */
-    time?: number;
+    time: number;
     /**
      * Length of a session, in minutes.
      */
-    duration?: number;
+    duration: number;
     /**
      * Id of the venue where the class takes place.
      */
-    place_id?: number;
+    place_id: number;
     /**
      * Id of the room within the venue; `0` when no room is set.
      */
-    room_id?: number;
-    trainer_id?: InstructorId;
+    room_id: number;
+    trainer_id: InstructorId;
     /**
      * Maximum number of registrations the class accepts, independently of seats: one registration can hold several seats. When it is reached, the class is no longer offered in booking forms. `0` means no limit.
      */
-    registrations_cap?: number;
+    registrations_cap: number;
     /**
      * Number of seats in the class.
      */
-    capacity?: number;
+    capacity: number;
     /**
      * Extra seats on top of `capacity`, used for make-up sessions and, when the programme places trial attendees in extra capacity, for trials. How it combines with the company-wide extra capacity is set by `extra_capacity_usage`.
      */
-    extra_capacity?: number;
+    extra_capacity: number;
     /**
      * Number of scheduled sessions in the class.
      */
-    total_events?: number;
+    total_events: number;
     /**
      * Average NPS score (0–10) of the class's answered feedback requests, as a whole number (decimals are dropped).
      */
-    __calc__total_avg_nps_score?: number;
+    __calc__total_avg_nps_score: number;
     /**
      * Number of feedback requests counted for the class's NPS figures.
      */
-    __calc__total_requests?: number;
+    __calc__total_requests: number;
     /**
      * Seats taken by registrations with status `registered` or `pre_registered`, plus seats of trial attendees (`trial_started`, `trial_ended`, `pre_trial_started`) when the programme reserves a seat for trial attendees.
      */
-    __calc__registered?: number;
+    __calc__registered: number;
     /**
      * Seats held by registrations on the waiting list (status `waitlist` or `pre_waitlist`).
      */
-    __calc__waitlist?: number;
+    __calc__waitlist: number;
     /**
      * Seats held by late registrations (status `late` or `pre_late`).
      */
-    __calc__late?: number;
+    __calc__late: number;
     /**
      * Id of the instructor pay rate used for the class's sessions; `0` when none is set.
      */
-    trainer_rate_type_id?: number;
+    trainer_rate_type_id: number;
     /**
      * Number of scheduled sessions that have not started yet.
      */
@@ -1786,318 +1823,318 @@ export type Class = {
      *
      * @deprecated
      */
-    billable_events?: number;
+    billable_events: number;
     /**
      * Session budget: the number of sessions the class is planned to deliver. `0` means not set on the class; the programme's `events_budget` then applies (see `__courses__events_budget`). It does not affect any price: what is charged is decided by each session's `billable`. Used by the `under_budget` and `over_budget` filters.
      */
-    events_budget?: number;
+    events_budget: number;
     /**
      * Number of scheduled sessions whose date has passed.
      */
-    __calc__events__elapsed?: number;
+    __calc__events__elapsed: number;
     /**
      * Number of sessions with status `scheduled` or `unplanned`.
      */
-    __calc__events__total?: number;
+    __calc__events__total: number;
     /**
      * Number of scheduled sessions added as custom make-up sessions.
      */
-    __calc__events__total_custom_replacements?: number;
+    __calc__events__total_custom_replacements: number;
     /**
      * Number of sessions with status `scheduled` or `unplanned` marked as billable.
      */
-    __calc__events__total_billable?: number;
+    __calc__events__total_billable: number;
     /**
      * Number of scheduled billable sessions whose date has passed.
      */
-    __calc__events__elapsed_billable?: number;
+    __calc__events__elapsed_billable: number;
     /**
      * Number of sessions with status `scheduled`.
      */
-    __calc__events__total_scheduled?: number;
+    __calc__events__total_scheduled: number;
     /**
      * Number of sessions with status `unplanned`.
      */
-    __calc__events__total_unplanned?: number;
+    __calc__events__total_unplanned: number;
     /**
      * Number of scheduled sessions not marked as billable.
      */
-    __calc__events__total_nonbillable?: number;
+    __calc__events__total_nonbillable: number;
     /**
      * Deprecated: use `__courses__events_budget`, which holds the same value.
      *
      * @deprecated
      */
-    __courses__billable_events?: number;
+    __courses__billable_events: number;
     /**
      * The programme's session budget (`events_budget` of the related programme), which applies when the class has none of its own; read-only.
      */
-    __courses__events_budget?: number;
+    __courses__events_budget: number;
     /**
      * Share of the class's feedback requests with an average score of 9–10 (promoters), in percent.
      */
-    __calc__nps_promoters?: number;
+    __calc__nps_promoters: number;
     /**
      * Share of the class's feedback requests with an average score of 0–6 (detractors), in percent.
      */
-    __calc__nps_detractors?: number;
+    __calc__nps_detractors: number;
     /**
      * Net Promoter Score of the class: `__calc__nps_promoters` minus `__calc__nps_detractors`, rounded (−100 to 100).
      */
-    __calc__nps?: number;
+    __calc__nps: number;
     /**
      * Minimum participant age, in months, taken from the programme's date-of-birth age limit. `0` means no minimum.
      */
-    __calc__min_age?: number;
+    __calc__min_age: number;
     /**
      * Maximum participant age, in months, taken from the programme's date-of-birth age limit. A large value (`1000` or `2000`) means no maximum.
      */
-    __calc__max_age?: number;
+    __calc__max_age: number;
     /**
      * Number of the class's active blocks that can be booked online.
      */
-    __calc__segments?: number;
+    __calc__segments: number;
     /**
      * Seats held by trial registrations whose trial has not started yet (status `trial_not_started` or `pre_trial_not_started`).
      */
-    __calc__trial_not_started?: number;
+    __calc__trial_not_started: number;
     /**
      * Seats held by trial registrations whose trial is in progress (status `trial_started` or `pre_trial_started`).
      */
-    __calc__trial_started?: number;
+    __calc__trial_started: number;
     /**
      * Seats held by trial registrations whose trial has ended without an outcome yet (status `trial_ended` or `pre_trial_ended`).
      */
-    __calc__trial_ended?: number;
+    __calc__trial_ended: number;
     /**
      * Seats held by trial registrations that converted (status `trial_won` or `pre_trial_won`).
      */
-    __calc__trial_won?: number;
+    __calc__trial_won: number;
     /**
      * Seats held by trial registrations that did not convert (status `trial_lost` or `pre_trial_lost`).
      */
-    __calc__trial_lost?: number;
+    __calc__trial_lost: number;
     /**
      * Id of the user who moved the class to the trash; `0` when the class is not deleted.
      */
-    deleted_by_user_id?: number;
+    deleted_by_user_id: number;
     /**
      * Whether at least one of the class's sessions shares a room with a session of another class (a shared session, whose seats are pooled and capped by the room).
      */
-    __calc__has_shared_sessions?: number;
+    __calc__has_shared_sessions: number;
     /**
      * Registration capacity of the class: the smallest seat limit across its active sessions, where a shared session is capped by the room's capacity. When no session has a limit yet, `capacity` + `extra_capacity`.
      */
-    __calc__effective_capacity?: number;
+    __calc__effective_capacity: number;
     /**
      * Id of the shared-room set the class has opted into; `0` when none. Filled only when a single class is requested by id; always `0` in lists.
      */
-    glue_set_id?: number;
-    previous?: number;
+    glue_set_id: number;
+    previous: number;
     /**
      * Name of the class.
      */
-    name?: string | null;
+    name: string | null;
     /**
      * Start date of the class (`YYYY-MM-DD`). Follows the first scheduled session unless set by hand (`custom_start`).
      */
-    start?: string | null;
+    start: string | null;
     /**
      * End date of the class (`YYYY-MM-DD`). Follows the last scheduled session unless set by hand (`custom_end`).
      */
-    end?: string | null;
+    end: string | null;
     /**
      * How `extra_capacity` combines with the company-wide extra capacity from the general settings. `add`: both are added together. `override`: only the class's `extra_capacity` is used.
      */
-    extra_capacity_usage?: 'add' | 'override' | null | (string & {});
+    extra_capacity_usage: 'add' | 'override' | null | (string & {});
     /**
      * `active`: the class is running. `archive`: archived. `deleted`: in the trash.
      */
-    status?: string | null;
+    status: string | null;
     /**
      * Free-text note on the class.
      */
-    note?: string | null;
+    note: string | null;
     /**
      * Description of the class shown to clients during booking.
      */
-    description?: string | null;
+    description: string | null;
     /**
      * When the instructor is emailed about a client cancelling attendance at a session. `always`: every time. `never`: never. `week`: only when the session is within the next 7 days.
      */
-    notify_trainer_on_cancellation?: 'always' | 'never' | 'week' | null | (string & {});
+    notify_trainer_on_cancellation: 'always' | 'never' | 'week' | null | (string & {});
     /**
      * When the class's income figures (`__calc__possible_income`, `__calc__booked_income`, `__calc__debt_*`) were last recalculated.
      */
-    __calc__debt_updated?: string | null;
+    __calc__debt_updated: string | null;
     /**
      * Copied from `price_type` of the related programme; read-only.
      */
-    __courses__price_type?: string | null;
+    __courses__price_type: string | null;
     /**
      * Copied from `money_collection` of the related programme; read-only.
      */
-    __courses__money_collection?: string | null;
+    __courses__money_collection: string | null;
     /**
      * Copied from `registration_type` of the related programme; read-only.
      */
-    __courses__registration_type?: string | null;
+    __courses__registration_type: string | null;
     /**
      * Link to the company's default booking form with this class preselected. Empty when the company has no booking form.
      */
-    __calc__registration_url?: string | null;
+    __calc__registration_url: string | null;
     /**
      * Kind of class. `fixed_period`: runs between a start and an end date. `rolling`: ongoing, with no fixed period. `lead_collection`: an enquiry listing without sessions; sign-ups are leads, not bookings.
      */
-    schedule_type?: 'fixed_period' | 'rolling' | 'lead_collection' | null | (string & {});
+    schedule_type: 'fixed_period' | 'rolling' | 'lead_collection' | null | (string & {});
     /**
      * Block discount settings: `discount_mode` (`simple` or `advanced`) and `discount_settings`. `simple` scales the discount linearly from `min_segments` to `max_segments` booked blocks, up to `max_discount`; `advanced` lists the discount per number of booked blocks in `discounts`. `null` when not configured: each block's own discount applies.
      */
-    segments_config?: {
+    segments_config: {
         [key: string]: unknown;
     } | null;
     /**
      * Meeting id of the class's online meeting (just the id, not the full link); `null` when the class has none.
      */
-    online_meeting_id?: string | null;
+    online_meeting_id: string | null;
     /**
      * Platform of the class's online meeting: `google_meet` or `zoom`; `null` when the class has none.
      */
-    online_meeting_provider?: string | null;
+    online_meeting_provider: string | null;
     /**
      * When the class was moved to the trash; `null` when it is not deleted.
      */
-    deleted_at?: string | null;
+    deleted_at: string | null;
     /**
      * The class's `status` before it was moved to the trash, restored if the class is restored; `null` when it is not deleted.
      */
-    status_before_delete?: string | null;
-    origin?: string | null;
+    status_before_delete: string | null;
+    origin: string | null;
     /**
      * Link to the class in the Zooza admin; `null` when not available.
      */
-    __view__admin_url?: string | null;
+    __view__admin_url: string | null;
     /**
      * Phase of the programme's priority-registration window for this class. `priority`: only eligible returning clients can see and book it. `public`: it has opened to everyone (final; it never goes back). `null`: the window has never applied to this class.
      */
-    priority_registration_phase?: 'priority' | 'public' | null | (string & {});
+    priority_registration_phase: 'priority' | 'public' | null | (string & {});
     /**
      * Date (`YYYY-MM-DD`) the priority-registration window opens for this class, worked out from the programme's settings and the start of the class's billing period (or the class's own start). `null` when the programme has no priority window or the date cannot be worked out.
      */
-    __view__priority_registration_start?: string | null;
+    __view__priority_registration_start: string | null;
     /**
      * Date (`YYYY-MM-DD`) this class opens to everyone after the priority window. `null` when the programme has no priority window, when the class never opens to the public, or when the date cannot be worked out.
      */
-    __view__priority_registration_public_start?: string | null;
-    billing_period_id?: number | null;
+    __view__priority_registration_public_start: string | null;
+    billing_period_id: number | null;
     /**
      * Whether the class's sessions are all-day (no start time).
      */
-    all_day?: boolean;
+    all_day: boolean;
     /**
      * Whether the class is listed in the company's booking forms. A class that is not public is not offered online.
      */
-    public?: boolean;
+    public: boolean;
     /**
      * Whether clients can book the class online. During a priority window it is `false` until the class opens to everyone.
      */
-    online_registration?: boolean;
+    online_registration: boolean;
     /**
      * Whether the class offers trial sessions. The programme's trial settings must allow trials too.
      */
-    in_trial?: boolean;
+    in_trial: boolean;
     /**
      * Whether the class is offered to clients through auto-enrolment (as a follow-up when their current class ends). The programme's auto-enrolment settings must allow it too.
      */
-    in_retention?: boolean;
+    in_retention: boolean;
     /**
      * Whether `start` was set by hand. When `false`, `start` follows the first scheduled session.
      */
-    custom_start?: boolean;
+    custom_start: boolean;
     /**
      * Whether `end` was set by hand. When `false`, `end` follows the last scheduled session.
      */
-    custom_end?: boolean;
+    custom_end: boolean;
     /**
      * For `lead_collection` classes only: whether payment is collected from sign-ups. Ignored for other classes.
      */
-    lead_collection_money_collection_enabled?: boolean;
+    lead_collection_money_collection_enabled: boolean;
     /**
      * Whether `__calc__registration_url` currently leads to a bookable class: `online_registration` is on and `status` is `active`.
      */
-    __view__registration_url_active?: boolean;
+    __view__registration_url_active: boolean;
     /**
      * Whether the class is part of its programme's priority-registration window. When `false`, it opens to everyone on the normal schedule.
      */
-    priority_registration?: boolean;
+    priority_registration: boolean;
     /**
      * Price per session set on the class, in the company's currency. `0` means not set: the programme's price per session applies.
      */
-    unit_price?: number;
+    unit_price: number;
     /**
      * Total price set on the class, in the company's currency. `0` means not set: the programme's price applies.
      */
-    price?: number;
+    price: number;
     /**
      * Registration fee set on the class, in the company's currency. `0` means not set: the programme's registration fee applies.
      */
-    registration_fee?: number;
+    registration_fee: number;
     /**
      * Income if every seat were sold: the class's full price times `capacity`, in the company's currency.
      */
-    __calc__possible_income?: number;
+    __calc__possible_income: number;
     /**
      * Total charged to all of the class's registrations that are not deleted, including waiting-list and late registrations, in the company's currency (positive).
      */
-    __calc__booked_income?: number;
+    __calc__booked_income: number;
     /**
      * Total charged to the class's current registrations (statuses `registered`, `pre_registered`, `guest`, `pre_guest`, `canceled`), as a negative amount in the company's currency.
      */
-    __calc__debt_issued?: number;
+    __calc__debt_issued: number;
     /**
      * Total paid by the class's current registrations (same statuses as `__calc__debt_issued`), in the company's currency.
      */
-    __calc__debt_paid?: number;
+    __calc__debt_paid: number;
     /**
      * `__calc__debt_paid` + `__calc__debt_issued`: negative while money is still owed, `0` when settled, positive when overpaid.
      */
-    __calc__debt_balance?: number;
+    __calc__debt_balance: number;
     /**
      * Full price of the class, without pro-rating, after falling back to the programme's price where the class sets none, in the company's currency.
      */
-    __calc__price?: number;
+    __calc__price: number;
     /**
      * Price per session used for the class, after falling back to the programme's values (derived from the total price where the programme charges one), in the company's currency.
      */
-    __calc__unit_price?: number;
+    __calc__unit_price: number;
     /**
      * Registration fee that applies to the class: its own, or the programme's when the class sets none, in the company's currency.
      */
-    __calc__registration_fee?: number;
+    __calc__registration_fee: number;
     /**
      * Copied from `unit_price` of the related programme; read-only.
      */
-    __courses__unit_price?: number;
+    __courses__unit_price: number;
     /**
      * Copied from `price` of the related programme; read-only.
      */
-    __courses__price?: number;
+    __courses__price: number;
     /**
      * Price of booking the class now, with the programme's pro-rating for sessions already held applied, in the company's currency. `0` when the class has sessions but none remain.
      */
-    __calc__current_price?: number;
+    __calc__current_price: number;
     /**
      * Copied from `registration_fee` of the related programme; read-only.
      */
-    __courses__registration_fee?: number;
+    __courses__registration_fee: number;
     /**
      * The programme's display format for the class start date: an `Intl.DateTimeFormat` options object (e.g. `{"dateStyle": "long"}`). `null` means the default format.
      */
-    __courses__schedule_start_date_format?: unknown;
+    __courses__schedule_start_date_format: unknown;
     /**
      * The programme's display format for the class end date: an `Intl.DateTimeFormat` options object. `null` means the default format.
      */
-    __courses__schedule_end_date_format?: unknown;
+    __courses__schedule_end_date_format: unknown;
     /**
      * The link between this class and its billing period (`billing_period_id`).
      */
@@ -2147,221 +2184,221 @@ export type Session = {
     /**
      * Id of the session.
      */
-    id?: number;
-    company_id?: CompanyId;
+    id: number;
+    company_id: CompanyId;
     /**
      * Id of the programme the session belongs to.
      */
-    course_id?: number;
+    course_id: number;
     /**
      * Id of the class the session belongs to.
      */
-    schedule_id?: number;
-    trainer_id?: InstructorId;
+    schedule_id: number;
+    trainer_id: InstructorId;
     /**
      * Id of the venue where the session takes place.
      */
-    place_id?: number;
+    place_id: number;
     /**
      * Id of the room within the venue; `0` when no room is set.
      */
-    room_id?: number;
+    room_id: number;
     /**
      * User id of the person who last edited the internal session note (`summary`); `0` when it was never edited.
      */
-    summary_filled_by?: number;
+    summary_filled_by: number;
     /**
      * User id of the person who last edited the public session summary (`summary_public`); `0` when it was never edited.
      */
-    summary_public_filled_by?: number;
+    summary_public_filled_by: number;
     /**
      * Not used; always `0`.
      */
-    summary_public_unlocked_by?: number;
+    summary_public_unlocked_by: number;
     /**
      * Id of the instructor pay rate type used to calculate the instructor's pay for this session; `0` when none is set.
      */
-    trainer_rate_type_id?: number;
+    trainer_rate_type_id: number;
     /**
      * Seats taken on the session: clients marked as going or attended, plus clients of a full-programme class who have no attendance record for the session yet and are expected by default. Includes make-up and free sessions and clients visiting from other companies. Counts seats, not people: one registration can hold several.
      */
-    __calc__attendance__going?: number;
+    __calc__attendance__going: number;
     /**
      * Seats whose attendance at this session was cancelled.
      */
-    __calc__attendance__canceled?: number;
+    __calc__attendance__canceled: number;
     /**
      * Seats on the waitlist for this session.
      */
-    __calc__attendance__waitlist?: number;
+    __calc__attendance__waitlist: number;
     /**
      * Seats marked as not attended (no-show).
      */
-    __calc__attendance__noshow?: number;
+    __calc__attendance__noshow: number;
     /**
      * Seats marked as attended. These are also counted in `__calc__attendance__going`.
      */
-    __calc__attendance__attended?: number;
+    __calc__attendance__attended: number;
     /**
      * Seats of registrations to which this session does not apply, for example because the client joined later, left the programme or the registration was cancelled. Such clients are not shown on the session.
      */
-    __calc__attendance__ignore?: number;
+    __calc__attendance__ignore: number;
     /**
      * Seats whose booking on this session was removed, for example a cancelled make-up session.
      */
-    __calc__attendance__deleted?: number;
+    __calc__attendance__deleted: number;
     /**
      * Clients on the waiting list for this session, in programmes where clients book single sessions (`registration_type: single`).
      */
-    __calc__attendance__hold?: number;
+    __calc__attendance__hold: number;
     /**
      * Length of the session in minutes; `0` means the class's duration applies.
      */
-    duration?: number;
+    duration: number;
     /**
      * Position of the session among the class's scheduled sessions in date order, starting at `1`; `0` for a cancelled session.
      */
-    __calc__event_number?: number;
+    __calc__event_number: number;
     /**
      * Id of the replacement session created when this session was cancelled and moved to a new date; `0` when none.
      */
-    replaced_by?: number;
+    replaced_by: number;
     /**
      * Id of the cancelled session this session replaces; `0` when it is not a replacement session.
      */
-    replacement_for?: number;
+    replacement_for: number;
     /**
      * User id of the person who cancelled the session; `0` when the session is not cancelled or was cancelled automatically.
      */
-    canceled_by?: number;
+    canceled_by: number;
     /**
      * User id of the client whose request to reschedule this session was approved; `0` when the session was never rescheduled on request.
      */
-    rescheduled_by?: number;
+    rescheduled_by: number;
     /**
      * Id of the live stream attached to the session; `0` when none.
      */
-    live_stream?: number;
+    live_stream: number;
     /**
      * Number of days after which the session's videos are hidden from clients, counted from the moment set in `video_expiry`; `0` means they never expire.
      */
-    video_expires_in?: number;
+    video_expires_in: number;
     /**
      * User id of the originally assigned instructor when a substitute teaches the session (`substituted`); `0` otherwise.
      */
-    original_trainer_id?: number;
+    original_trainer_id: number;
     /**
      * User id of the person who deleted the session. Deleted sessions are not returned, so this is `0`.
      */
-    deleted_by_user_id?: number;
+    deleted_by_user_id: number;
     /**
      * Seat capacity of this session: the room's capacity when the session is a shared session in a room with a capacity set, otherwise the class's capacity. `null` when not yet calculated; use the class's capacity then.
      */
-    __calc__effective_capacity?: number | null;
+    __calc__effective_capacity: number | null;
     /**
      * Optional name of this session, separate from the programme and class names; `null` when not set.
      */
-    name?: string | null;
+    name: string | null;
     /**
      * Internal session note, visible to the company's team only; `null` when empty.
      */
-    summary?: string | null;
+    summary: string | null;
     /**
      * Session summary shared with the clients who attended; `null` when empty.
      */
-    summary_public?: string | null;
+    summary_public: string | null;
     /**
      * Session status: `scheduled` — the session takes place; `unplanned` — the session was cancelled. Deleted sessions are not returned.
      */
-    status?: 'scheduled' | 'unplanned' | null | (string & {});
+    status: 'scheduled' | 'unplanned' | null | (string & {});
     /**
      * Start date and time of the session, `YYYY-MM-DD HH:MM:SS`, in the region's local time (see *Dates and times*).
      */
-    date?: string | null;
+    date: string | null;
     /**
      * Date and time the session was created, `YYYY-MM-DD HH:MM:SS`.
      */
-    created?: string | null;
+    created: string | null;
     /**
      * Date and time the session record last changed, `YYYY-MM-DD HH:MM:SS`.
      */
-    updated?: string | null;
+    updated: string | null;
     /**
      * Date and time the internal session note was last edited, `YYYY-MM-DD HH:MM:SS`; `null` when never edited.
      */
-    summary_filled_at?: string | null;
+    summary_filled_at: string | null;
     /**
      * Date and time the public session summary was last edited, `YYYY-MM-DD HH:MM:SS`; `null` when never edited.
      */
-    summary_public_filled_at?: string | null;
+    summary_public_filled_at: string | null;
     /**
      * Display name of the session's instructor: the nickname alone when the instructor shows only a nickname, otherwise `Nickname (First Last)` or `First Last`. For a placeholder instructor (an id above 9000000000000) it is that id.
      */
-    __calc__event_trainer?: string | null;
+    __calc__event_trainer: string | null;
     /**
      * Display label of the session's venue: venue name, room name when set (`Venue - Room`), street, region and city, separated by commas.
      */
-    __calc__event_place?: string | null;
+    __calc__event_place: string | null;
     /**
      * What `video_expires_in` counts from: `event` — the session date; `registration` — the date the client booked.
      */
-    video_expiry?: string | null;
+    video_expiry: string | null;
     /**
      * Date and time the session was cancelled, `YYYY-MM-DD HH:MM:SS`; `null` when not cancelled.
      */
-    canceled_at?: string | null;
+    canceled_at: string | null;
     /**
      * Internal reason the session was cancelled, for the company's team; `null` when none was given.
      */
-    cancellation_reasoning?: string | null;
+    cancellation_reasoning: string | null;
     /**
      * Reason for the cancellation shown to clients and included in the cancellation notice; `null` when none was given.
      */
-    cancellation_reasoning_public?: string | null;
+    cancellation_reasoning_public: string | null;
     /**
      * Names of the class blocks the session belongs to, separated by `|`, in the same order as `__schedule_segments__id`; `null` when it belongs to no block.
      */
-    __schedule_segments__name?: string | null;
+    __schedule_segments__name: string | null;
     /**
      * Ids of the class blocks the session belongs to, separated by `|`; `null` when it belongs to no block.
      */
-    __schedule_segments__id?: string | null;
+    __schedule_segments__id: string | null;
     /**
      * Start date and time the session had before it was first rescheduled at a client's request, `YYYY-MM-DD HH:MM:SS`; `null` when it was never rescheduled that way.
      */
-    original_date?: string | null;
+    original_date: string | null;
     /**
      * Date and time the session was deleted. Deleted sessions are not returned, so this is `null`.
      */
-    deleted_at?: string | null;
+    deleted_at: string | null;
     /**
      * Status the session had before it was deleted. Deleted sessions are not returned, so this is `null`.
      */
-    status_before_delete?: string | null;
+    status_before_delete: string | null;
     /**
      * Identifier of the shared session this session is part of: sessions of several classes running in the same room, on the same date, at overlapping times, treated as one so the room is not double-booked. Sessions with the same value are the same shared session. `null` when the session is not part of a shared-sessions set.
      */
-    __calc__glue_key?: string | null;
+    __calc__glue_key: string | null;
     /**
      * `true` when the session was created as a tailored make-up session: a date a client proposed for a make-up session and the instructor approved. Only clients booked onto it attend; the class's other clients are not expected.
      */
-    is_custom_replacement_event?: boolean;
+    is_custom_replacement_event: boolean;
     /**
      * `true` when the public session summary can no longer be filled in. When the company requires instructors to complete session summaries, a summary still empty two days after the session is locked automatically; the owner can unlock it.
      */
-    summary_public_locked?: boolean;
+    summary_public_locked: boolean;
     /**
      * `true` when the company charges for the session. This flag alone decides it, on every class: prices count the sessions of a class that have it. A session created without `billable` gets `true`. Cancelling a session does not change it; when a make-up session is created for a cancelled session, the make-up session takes the value and the cancelled session becomes `false`.
      */
-    billable?: boolean;
+    billable: boolean;
     /**
      * `true` when a substitute instructor teaches this session in place of the original one (`original_trainer_id`).
      */
-    substituted?: boolean;
+    substituted: boolean;
     /**
      * Share of the instructor's rate paid for this session, from `0` to `1` (`1` = full pay, `0.5` = half). Set to `0` when the session is cancelled.
      */
-    trainer_payout_percentage?: number;
+    trainer_payout_percentage: number;
     /**
      * The programme this session belongs to.
      */
@@ -2413,195 +2450,195 @@ export type SessionAttendance = {
     /**
      * Id of the client's attendance record for this session; `0` when there is none yet (a client of a full-programme class is expected at every session without one).
      */
-    id?: number;
+    id: number;
     /**
      * Id of the session the attendance record belongs to; `0` when there is no record. On a shared session this can be another class's session in the same shared session.
      */
-    event_id?: number;
+    event_id: number;
     /**
      * Reason the client gave for cancelling this session, as a code such as `sickness`, `travel` or `notprovided` (no reason provided); `null` when none.
      */
-    cancellation_reason?: string | null;
+    cancellation_reason: string | null;
     /**
      * For a make-up booking: id of the missed session it replaces; `0` otherwise.
      */
-    replacement_for?: number;
-    created?: number;
-    modified?: number;
+    replacement_for: number;
+    created: number;
+    modified: number;
     /**
      * The client's attendance status for this session: `going`, `attended`, `noshow` (did not attend), `canceled`, `canceled_late` (deprecated, no longer recorded), `waitlist` or `hold`. `null` when there is no attendance record yet; a client of a full-programme class is then expected to attend.
      */
-    attendance?: string | null;
+    attendance: string | null;
     /**
      * `true` when the client's registration belongs to a different class than this session (on a shared session: to none of the sharing classes), for example a client attending a make-up session here.
      */
-    moved?: boolean;
+    moved: boolean;
     /**
      * `true` when this booking is a make-up session (`replacement_for` is set).
      */
-    replacement?: boolean;
+    replacement: boolean;
     /**
      * Id of the make-up credit linked to this booking: for a make-up booking, the credit used to book it; otherwise the credit created from this attendance, for example when the client cancelled the session. `0` when none.
      */
-    credit_id?: number;
+    credit_id: number;
     /**
      * `true` when the client attends this session as a free session, granted with a free-session credit. A free session counts whatever the status of the registration.
      */
-    is_free_event?: boolean;
+    is_free_event: boolean;
     /**
      * Kind of booking: `regular`, `replacement`, `free_event`, `additional_session` (a purchased extra session) or `waitlist`. `null` on older records that are not classified; use `replacement`, `is_free_event` and `attendance` for them.
      */
-    type?: 'regular' | 'replacement' | 'free_event' | 'additional_session' | 'waitlist' | null | (string & {});
+    type: 'regular' | 'replacement' | 'free_event' | 'additional_session' | 'waitlist' | null | (string & {});
     /**
      * On a make-up waiting-list booking (`type: waitlist`): the make-up credit the client used to join the waiting list. A client can wait for several sessions with one credit; when one of them gives the client a place, the other waiting-list bookings with the same credit are removed.
      */
-    waitlist_credit_id?: number;
+    waitlist_credit_id: number;
     /**
      * User id of the client account that made the registration.
      */
-    user_id?: number;
+    user_id: number;
     /**
      * First and last name of the client account that made the registration. The participant's own name is `ef_full_name`.
      */
-    full_name?: string | null;
+    full_name: string | null;
     /**
      * Email address of the client account that made the registration.
      */
-    email?: string | null;
+    email: string | null;
     /**
      * Phone number of the client account that made the registration.
      */
-    phone?: string | null;
-    company_id?: CompanyId;
+    phone: string | null;
+    company_id: CompanyId;
     /**
      * Id of the registration.
      */
-    registration_id?: number;
-    note?: string | null;
+    registration_id: number;
+    note: string | null;
     /**
      * Amount paid on the registration, as a whole number (decimals are cut off). `payment_paid` has the exact amount.
      */
-    paid?: number;
+    paid: number;
     /**
      * Number of seats the registration holds.
      */
-    slots?: number;
+    slots: number;
     /**
      * How the client may manage attendance: `default` — full (mark attendance, cancel sessions and choose make-up sessions); `king_of_schedule` — the client is the class's "king of the class": when they cancel a session it is cancelled for every client of the class, and they choose the make-up session; `limited` — another client is the king of the class, so this client cannot cancel sessions or choose make-up sessions.
      */
-    attendance_management?: string | null;
+    attendance_management: string | null;
     /**
      * Status of the registration, for example `registered`, `trial_started` or `canceled`.
      */
-    registration_status?: string | null;
+    registration_status: string | null;
     /**
      * Number of make-up credits of the registration that are not yet used. Can be up to an hour out of date.
      */
-    calc__unused_replacements?: number;
+    calc__unused_replacements: number;
     /**
      * Payment balance of the registration in its currency: amount paid minus amount charged. Negative means the client still owes money, `0` settled, positive overpaid.
      */
-    payment_balance?: number | null;
+    payment_balance: number | null;
     /**
      * Total charged on the registration in its currency, as a negative number, including scheduled future instalments.
      */
-    payment_debt?: number | null;
+    payment_debt: number | null;
     /**
      * Total paid on the registration in its currency.
      */
-    payment_paid?: number | null;
+    payment_paid: number | null;
     /**
      * Total paid on the registration in its currency; same as `payment_paid`.
      */
-    __calc__paid?: number | null;
+    __calc__paid: number | null;
     /**
      * Payment status of the registration, for example `paid`, `partially_paid`, `unpaid`, `overpaid` or `no_debt`; `null` when not set.
      */
-    payment_status?: string | null;
+    payment_status: string | null;
     /**
      * Currency code of the registration when it differs from the company's currency; `null` when the company's currency applies.
      */
-    currency?: string | null;
+    currency: string | null;
     /**
      * For a registration paid in an alternative currency the programme accepts: the exchange rate the company set between that currency and its own. `0` when the registration is in the company's own currency.
      */
-    currency_rate?: number | null;
+    currency_rate: number | null;
     /**
      * Id of the person who made the booking (the buyer); see `buyer`.
      */
-    __calc__buyer_person_id?: number;
+    __calc__buyer_person_id: number;
     /**
      * Id of the person who attends (the participant); see `customer`.
      */
-    __calc__customer_person_id?: number;
+    __calc__customer_person_id: number;
     /**
      * Participant's date of birth, `YYYY-MM-DD`; `null` when not collected.
      */
-    ef_dob?: string | null;
+    ef_dob: string | null;
     /**
      * Participant's full name as entered at booking; `null` when not collected.
      */
-    ef_full_name?: string | null;
+    ef_full_name: string | null;
     /**
      * Participant's address as entered at booking; `null` when not collected.
      */
-    ef_address?: string | null;
+    ef_address: string | null;
     /**
      * Id of the make-up session the client booked in place of this session; `0` when none.
      */
-    replacement_in?: number;
+    replacement_in: number;
     /**
      * The company's internal note about the client; `null` when empty.
      */
-    internal_note?: string | null;
+    internal_note: string | null;
     /**
      * `true` when the client account's email address is verified; `null` when there is no client account.
      */
-    email_verified?: boolean | null;
+    email_verified: boolean | null;
     /**
      * `true` when emails to the client account's address are rejected (bounced); `null` when there is no client account.
      */
-    email_rejected?: boolean | null;
+    email_rejected: boolean | null;
     /**
      * `true` when the client account's phone number is verified; `null` when there is no client account.
      */
-    phone_verified?: boolean | null;
+    phone_verified: boolean | null;
     /**
      * The registration's extra field values, keyed by field, each with its `value` and the programme's `custom_label`.
      */
-    extra_fields?: {
+    extra_fields: {
         [key: string]: unknown;
     } | null;
     /**
      * The person who bought the booking.
      */
-    buyer?: {
+    buyer: {
         [key: string]: unknown;
     } | null;
     /**
      * The person attending.
      */
-    customer?: {
+    customer: {
         [key: string]: unknown;
     } | null;
     /**
      * For a trial registration: ids of the sessions the registration has attendance records on, which are its trial sessions. Empty for other registrations.
      */
-    trial_event_ids?: Array<unknown> | null;
+    trial_event_ids: Array<unknown> | null;
     /**
      * When the client attends a make-up session at another company in place of this session: one item with `company_name` (the company hosting it) and `replacement_for` (this session's id). Empty otherwise.
      */
-    other_company_attendance?: Array<unknown> | null;
+    other_company_attendance: Array<unknown> | null;
     /**
      * Entry-pass state of the client: `user_id`, `unused_entrance_vouchers` (the client's unused entry passes at this company) and `credit_id` (the entry pass redeemed for this booking, or `null`). `null` when the client has no entry passes.
      */
-    entrance_voucher?: {
+    entrance_voucher: {
         [key: string]: unknown;
     } | null;
     /**
      * For a session with videos: the client's viewing progress per video, each with `name`, `progress`, `updated` (when the progress last changed) and `video_count`. Empty when the session has no videos.
      */
-    video_statistic?: Array<unknown> | null;
+    video_statistic: Array<unknown> | null;
     /**
      * Google Forms submission summary. Returned only to callers who may read submissions.
      */
@@ -2615,66 +2652,66 @@ export type AttendanceRecord = {
     /**
      * Id of the attendance record.
      */
-    id?: number;
+    id: number;
     /**
      * Id of the session. The session itself is in `event`.
      */
-    event_id?: number;
-    company_id?: CompanyId;
+    event_id: number;
+    company_id: CompanyId;
     /**
      * Id of the registration. The registration itself is in `registration`.
      */
-    registration_id?: number;
+    registration_id: number;
     /**
      * Id of the make-up credit linked to this booking: for a make-up booking, the credit used to book it; otherwise the credit created from this attendance, for example when the client cancelled the session. `0` when none.
      */
-    credit_id?: number;
+    credit_id: number;
     /**
      * For a make-up booking: id of the missed session it replaces; `0` otherwise.
      */
-    replacement_for?: number;
+    replacement_for: number;
     /**
      * Which seats of the session the booking counts against: `1` the regular seats, `2` the extra seats kept for make-up sessions.
      */
-    capacity_type?: number;
+    capacity_type: number;
     /**
      * `true` when the client attends this session as a free session, granted with a free-session credit. A free session counts whatever the status of the registration.
      */
-    is_free_event?: boolean;
+    is_free_event: boolean;
     /**
      * `true` when the reminder of this session has been sent to the client for this booking.
      */
-    notification_sent?: boolean;
+    notification_sent: boolean;
     /**
      * When the record was created, `YYYY-MM-DD HH:MM:SS`.
      */
-    created?: string;
+    created: string;
     /**
      * When the record was last changed, `YYYY-MM-DD HH:MM:SS`. Filter on it with `modified_from` to read only what changed.
      */
-    modified?: string;
+    modified: string;
     /**
      * Status of the booking: `going` (expected to attend), `attended`, `noshow` (did not attend), `canceled` (the booking of this session was cancelled), `canceled_late` (deprecated, no longer recorded), `waitlist` (waiting for a place on this session), `hold` (a place held for the client). `ignore` and `deleted` mark records that are no longer bookings; they are returned only when the `attendance` parameter asks for them.
      */
-    attendance?: 'going' | 'attended' | 'noshow' | 'canceled' | 'canceled_late' | 'waitlist' | 'hold' | 'ignore' | 'deleted' | (string & {});
+    attendance: 'going' | 'attended' | 'noshow' | 'canceled' | 'canceled_late' | 'waitlist' | 'hold' | 'ignore' | 'deleted' | (string & {});
     /**
      * When the reminder was sent, `YYYY-MM-DD HH:MM:SS`; `null` when it has not been sent.
      */
-    notification_sent_at?: string | null;
+    notification_sent_at: string | null;
     /**
      * When the reminder of this session was scheduled for sending, `YYYY-MM-DD HH:MM:SS`; `null` when it has not been scheduled, and on reminders sent before this field existed. It is set a few minutes before `notification_sent_at`. A value here while `notification_sent` is still `false` means the reminder is waiting to be sent.
      */
-    notification_queued_at?: string | null;
+    notification_queued_at: string | null;
     /**
      * Reason the client gave for cancelling this session, as a code such as `sickness`, `travel` or `notprovided` (no reason provided); `null` or empty when none.
      */
-    cancellation_reason?: string | null;
+    cancellation_reason: string | null;
     /**
      * Kind of booking: `regular`, `replacement`, `free_event`, `additional_session` (a purchased extra session) or `waitlist` (a waiting-list booking). `null` on older records that are not classified; use `replacement_for`, `is_free_event` and `attendance` for them.
      */
-    type?: 'regular' | 'replacement' | 'free_event' | 'additional_session' | 'waitlist' | null | (string & {});
-    registration?: RegistrationDetail;
-    event?: Session;
+    type: 'regular' | 'replacement' | 'free_event' | 'additional_session' | 'waitlist' | null | (string & {});
+    registration: RegistrationDetail;
+    event: Session;
 };
 
 /**
@@ -2684,288 +2721,238 @@ export type CalendarSession = {
     /**
      * Id of the programme the session belongs to.
      */
-    course_id?: number;
+    course_id: number;
     /**
      * Id of the class the session belongs to.
      */
-    schedule_id?: number;
+    schedule_id: number;
     /**
      * Seat capacity of the class the session belongs to (class level, not this session's own capacity).
      */
-    capacity?: number;
+    capacity: number;
     /**
      * Position of the session among the class's scheduled sessions in date order, starting at `1`, so `event_number` of `total_events`; `0` for a cancelled session.
      */
-    event_number?: number;
+    event_number: number;
     /**
      * Name of the class.
      */
-    schedule_name?: string | null;
+    schedule_name: string | null;
     /**
      * Seats taken in the class: for a session that belongs to an active block, the seats held in that block; otherwise the seats registered in the class.
      */
-    registrations?: number;
+    registrations: number;
     /**
      * Seats whose attendance at this session was cancelled.
      */
-    canceled?: number;
+    canceled: number;
     /**
      * Seats taken by clients attending this session as a free session.
      */
-    free_event?: number;
+    free_event: number;
     /**
      * Seats taken on the session: clients marked as going or attended, plus clients of a full-programme class who are expected by default. Despite the name, not only clients who attended.
      */
-    attended?: number;
+    attended: number;
     /**
      * Seats marked as not attended (no-show).
      */
-    noshow?: number;
+    noshow: number;
     /**
      * Path of the session in the Zooza app, `courses/{course_id}/events/{id}`.
      */
-    url?: string | null;
+    url: string | null;
     /**
      * Date of the session, `YYYY-MM-DD`, in the region's local time (see *Dates and times*).
      */
-    date?: string | null;
+    date: string | null;
     /**
      * Start time of the session, `HH:MM`, in the region's local time (see *Dates and times*); `07:00` for an all-day class.
      */
-    time?: string | null;
+    time: string | null;
     /**
      * Start date and time of the session, `YYYY-MM-DD HH:MM:00`, in the region's local time (see *Dates and times*); the time is `07:00` for an all-day class.
      */
-    date_time?: string | null;
+    date_time: string | null;
     /**
      * Name of the session's instructor, last name first; `null` when the instructor is a placeholder.
      */
-    trainer?: string | null;
+    trainer: string | null;
     /**
      * Display label of the session's venue: venue name, room name when set (`Venue - Room`), street, region and city, separated by commas.
      */
-    place?: string | null;
+    place: string | null;
     /**
      * Venue name, or `Venue - Room` when a room is set.
      */
-    place_short?: string | null;
+    place_short: string | null;
     /**
      * User id of the session's instructor.
      */
-    trainer_id?: number;
+    trainer_id: number;
     /**
      * Id of the session.
      */
-    id?: number;
+    id: number;
     /**
      * Length of the session in minutes: the session's own duration, otherwise the class's; `660` for an all-day class.
      */
-    duration?: number;
+    duration: number;
     /**
      * Id of the venue.
      */
-    place_id?: number;
+    place_id: number;
     /**
      * Id of the room within the venue; `0` when no room is set.
      */
-    room_id?: number;
+    room_id: number;
     /**
      * Optional name of this session, separate from the programme and class names; `null` when not set.
      */
-    event_name?: string | null;
+    event_name: string | null;
     /**
      * Session status: `scheduled` — the session takes place; `unplanned` — the session was cancelled (returned only when cancelled sessions are requested).
      */
-    event_status?: string | null;
+    event_status: string | null;
     /**
      * Colour of the programme, used to colour the calendar.
      */
-    course_color?: string | null;
+    course_color: string | null;
     /**
      * Seats with recorded attendance: attended plus cancelled plus no-show.
      */
-    attendance_count?: number;
+    attendance_count: number;
     /**
      * Seats on the session including cancellations: taken (`attended`) plus cancelled plus no-show, minus removed bookings.
      */
-    total_attendance?: number;
+    total_attendance: number;
     /**
      * `true` when the public session summary has been filled in.
      */
-    has_public_summary?: boolean;
+    has_public_summary: boolean;
     /**
      * Venue and room as `{place_id}_{room_id}`; the same value can be passed as the `pid` filter.
      */
-    pid?: string | null;
+    pid: string | null;
     /**
      * `true` when the session was created as a tailored make-up session: a date a client proposed for a make-up session and the instructor approved. Only clients booked onto it attend; the class's other clients are not expected.
      */
-    is_custom_replacement_event?: boolean;
+    is_custom_replacement_event: boolean;
     /**
      * `true` when the company charges for the session. This flag alone decides it, on every class: prices count the sessions of a class that have it. A session created without `billable` gets `true`. Cancelling a session does not change it; when a make-up session is created for a cancelled session, the make-up session takes the value and the cancelled session becomes `false`.
      */
-    billable?: boolean;
+    billable: boolean;
     /**
      * `true` when the class has a Zoom or Google Meet online meeting set up.
      */
-    has_online_meeting?: boolean;
+    has_online_meeting: boolean;
     /**
      * Name of the programme.
      */
-    course_name?: string | null;
+    course_name: string | null;
     /**
      * How clients book the programme: `full2` — for the full programme duration, signed up for every session; `open` — pay-as-you-go, signed up for each session individually; `single` — a one-off event.
      */
-    registration_type?: string | null;
+    registration_type: string | null;
     /**
      * `true` when the programme records attendance.
      */
-    track_attendance?: boolean;
+    track_attendance: boolean;
     /**
      * User id of the person who cancelled the session; `0` when the session is not cancelled or was cancelled automatically.
      */
-    canceled_by?: number;
+    canceled_by: number;
     /**
      * `true` when the class runs all day; `time` is then `07:00` and `duration` `660`.
      */
-    all_day?: boolean;
+    all_day: boolean;
     /**
      * Start date and time the session had before it was first rescheduled at a client's request, `YYYY-MM-DD HH:MM:SS`; `null` when it was never rescheduled that way.
      */
-    original_date?: string | null;
+    original_date: string | null;
     /**
      * `true` when `original_date` falls within the requested date range.
      */
-    is_original_in_range?: boolean;
+    is_original_in_range: boolean;
     /**
      * `true` when the session's current date (`date_time`) falls within the requested date range. `false` for a rescheduled session returned only because its original date is in range.
      */
-    is_actual_in_range?: boolean;
+    is_actual_in_range: boolean;
     /**
      * `true` for the session at its current date. `false` for the extra copy that marks a rescheduled session's original slot; that copy is otherwise identical, so place it by `original_date`, not `date`.
      */
-    is_actual?: boolean;
+    is_actual: boolean;
 };
 
 export type Invoice = {
     /**
      * Id of the invoice profile (the issuer's billing identity) the invoice was issued under. `0` means the company's own details.
      */
-    invoice_profile_id?: number;
+    invoice_profile_id: number;
     /**
      * Id of the invoice.
      */
-    id?: number;
+    id: number;
     /**
      * Id of what the invoice is for: a registration id when `order_type` is `course`, an order id when it is `product`.
      */
-    order_id?: number;
+    order_id: number;
     /**
      * Id of the company that issued the invoice.
      */
-    company_id?: number;
+    company_id: number;
     /**
      * Id of the invoice's PDF copy in Zooza's document storage; `0` when no copy has been stored.
      */
-    box_id?: number;
+    box_id: number;
     /**
      * Id of the saved buyer (billing) details chosen for this invoice; `0` when none was chosen and the default buyer details apply.
      */
-    invoice_buyer_id?: number;
+    invoice_buyer_id: number;
     /**
      * Id of the extra invoice series that numbered the invoice; `null` for the default series.
      */
-    invoice_series_id?: number | null;
+    invoice_series_id: number | null;
     /**
      * What `order_id` refers to. `course`: a registration. `product`: an order.
      */
-    order_type?: 'course' | 'product' | null | (string & {});
+    order_type: 'course' | 'product' | null | (string & {});
     /**
      * The invoicing provider's identifier for the issued document; `null` until the invoice has been issued.
      */
-    engine_return_code?: string | null;
+    engine_return_code: string | null;
     /**
      * Error message from the last failed attempt to issue the invoice; `null` when the last attempt succeeded or none was made.
      */
-    engine_error_code?: string | null;
+    engine_error_code: string | null;
     /**
      * The data sent to the invoicing provider for the last successful attempt, or the error details of the last failed one; `null` before any attempt. Its shape depends on `engine`.
      */
-    engine_data?: {
+    engine_data: {
         [key: string]: unknown;
     } | null;
     /**
      * Invoice number assigned by the invoicing provider, without the series; `null` until the invoice has been issued. See `display_number` for the number as shown on the document.
      */
-    invoice_no?: string | null;
+    invoice_no: string | null;
     /**
      * When the invoice record was created.
      */
-    created?: string | null;
+    created: string | null;
     /**
      * When the invoice record was last updated.
      */
-    updated?: string | null;
+    updated: string | null;
     /**
-     * The invoice content as issued: supplier (`d`), buyer (`o`), invoice details (`f`) and items (`p`). Its exact keys depend on `engine`.
+     * A record of the invoice as it was sent to the invoicing provider, kept for reference. Its keys and their types depend on `engine` and can change with the provider; don't build on them. The invoice's own fields (`invoice_no`, totals, `currency`, the document link) are the ones to use.
      */
-    invoice_data?: {
-        /**
-         * Supplier information
-         */
-        d?: {
-            d_name?: string;
-            d_street?: string;
-            d_city?: string;
-            d_state?: string;
-            d_zip?: string;
-            d_ico?: string;
-            d_dic?: string;
-            d_icdph?: string;
-            d_vatpayer?: string;
-            d_viewpayer?: string;
-            d_iban?: string;
-            d_email?: string;
-            d_web?: string;
-            d_phone?: string;
-        };
-        /**
-         * Buyer information
-         */
-        o?: {
-            o_name?: string;
-            o_street?: string;
-            o_email?: string;
-            o_phone?: string;
-        };
-        /**
-         * Invoice information
-         */
-        f?: {
-            f_number?: number;
-            f_vs?: number;
-            f_qr?: number;
-            f_payment?: string;
-            f_paid?: number;
-            f_date_issue?: string;
-            f_date_delivery?: string;
-        };
-        /**
-         * Invoice items
-         */
-        p?: Array<{
-            p_text?: string;
-            p_quantity?: number;
-            p_unit?: string;
-            p_price?: number;
-        }>;
-        key?: string;
-        email?: string;
+    invoice_data: {
+        [key: string]: unknown;
     } | null;
     /**
      * Settings chosen when the invoice was requested.
      */
-    options?: {
+    options: {
         /**
          * Issue date of the invoice (`YYYY-MM-DD`).
          */
@@ -2986,60 +2973,60 @@ export type Invoice = {
     /**
      * Start of the billing window the invoice covers (`YYYY-MM-DD HH:MM:SS`). The invoice lists the payments recorded within the window.
      */
-    period_start?: string | null;
+    period_start: string | null;
     /**
      * End of the billing window the invoice covers (`YYYY-MM-DD HH:MM:SS`, inclusive). The next invoice for the same registration or order starts the day after.
      */
-    period_end?: string | null;
+    period_end: string | null;
     /**
      * Invoicing provider that issues the invoice: `faktury_online` (Zooza's default invoicing), `zooza_invoice` (Zooza Invoice), `smart_bill` (SmartBill), `szamlazz` (Számlázz.hu), `oblio` (Oblio), `xero` (Xero), `abra_flexi` (ABRA Flexi), `fakturoid` (Fakturoid) or `superfaktura` (SuperFaktura).
      */
-    engine?: 'faktury_online' | 'smart_bill' | 'szamlazz' | 'oblio' | 'xero' | 'abra_flexi' | 'fakturoid' | 'zooza_invoice' | 'superfaktura' | null | (string & {});
+    engine: 'faktury_online' | 'smart_bill' | 'szamlazz' | 'oblio' | 'xero' | 'abra_flexi' | 'fakturoid' | 'zooza_invoice' | 'superfaktura' | null | (string & {});
     /**
      * The invoicing provider's response to issuing the invoice, as a JSON string; its shape depends on `engine`. `null` until the invoice has been issued.
      */
-    engine_response?: string | null;
+    engine_response: string | null;
     /**
      * Currency of the invoice (ISO 4217 code, e.g. `EUR`); `null` when not known yet.
      */
-    currency?: string | null;
+    currency: string | null;
     /**
      * Current name of the extra invoice series in `invoice_series_id`; `null` for the default series.
      */
-    invoice_series_name?: string | null;
+    invoice_series_name: string | null;
     /**
      * Invoice number as shown on the document, including the series where the provider uses one (e.g. `ZOO 0042`); `null` until the invoice has been issued.
      */
-    display_number?: string | null;
+    display_number: string | null;
     /**
      * `display_number` made safe for file names: characters other than letters, digits, `.`, `_` and `-` become `-`. `null` when there is no number.
      */
-    display_number_file?: string | null;
+    display_number_file: string | null;
     /**
      * Total of the invoice without VAT, in `currency`; `null` when the invoice has no content yet.
      */
-    total_net?: number | null;
+    total_net: number | null;
     /**
      * Total of the invoice including VAT, in `currency`; `null` when the invoice has no content yet.
      */
-    total_gross?: number | null;
+    total_gross: number | null;
     /**
      * Whether the invoice can be opened in the invoicing provider's system.
      */
-    has_document_url?: boolean;
+    has_document_url: boolean;
 };
 
 export type ExtraField = {
-    id?: Id;
+    id: Id;
     /**
      * Position of the field on the booking form, ascending. `0` for a field not set up on this programme.
      */
-    field_order?: number;
-    course_id?: Id;
+    field_order: number;
+    course_id: Id;
     /**
      * Which field this is. Built-in fields: `dob` (date of birth, can carry an age limit), `full_name` (the attendee's full name, for example a child), `address`, `slots` (how many guests the attendee brings, e.g. for birthday parties, where the company caps the number of bookings with the class\'s `registrations_cap`; guests are counted, not named), `identification_number`, `citizenship`; business fields for invoicing a business: `business_name`, `business_address`, `business_id`, `tax_id`, `vat`; custom fields the company names itself: `extra_field_1` to `extra_field_15`.
      */
-    column_name?: 'dob' | 'full_name' | 'address' | 'slots' | 'business_name' | 'business_address' | 'business_id' | 'tax_id' | 'vat' | 'identification_number' | 'citizenship' | 'extra_field_1' | 'extra_field_2' | 'extra_field_3' | 'extra_field_4' | 'extra_field_5' | 'extra_field_6' | 'extra_field_7' | 'extra_field_8' | 'extra_field_9' | 'extra_field_10' | 'extra_field_11' | 'extra_field_12' | 'extra_field_13' | 'extra_field_14' | 'extra_field_15' | null | (string & {});
+    column_name: 'dob' | 'full_name' | 'address' | 'slots' | 'business_name' | 'business_address' | 'business_id' | 'tax_id' | 'vat' | 'identification_number' | 'citizenship' | 'extra_field_1' | 'extra_field_2' | 'extra_field_3' | 'extra_field_4' | 'extra_field_5' | 'extra_field_6' | 'extra_field_7' | 'extra_field_8' | 'extra_field_9' | 'extra_field_10' | 'extra_field_11' | 'extra_field_12' | 'extra_field_13' | 'extra_field_14' | 'extra_field_15' | null | (string & {});
     /**
      * Name of the field: its custom label on this programme when one is set, otherwise the field's default name (for example `Date of Birth`).
      */
@@ -3047,15 +3034,15 @@ export type ExtraField = {
     /**
      * Default description of the field type, in English. May be empty.
      */
-    description?: string | null;
+    description: string | null;
     /**
      * Label of the field on this programme's booking form; the default name when the company set none. `null` for a field not set up on this programme.
      */
-    custom_label?: string | null;
+    custom_label: string | null;
     /**
      * Shows the field on the booking form (while the programme's `use_extra_fields` is on).
      */
-    active?: boolean;
+    active: boolean;
     /**
      * Makes the field required on the booking form. Which people in a multi-person booking must fill it in follows the programme's `get_extra_fields_from`.
      */
@@ -3063,7 +3050,9 @@ export type ExtraField = {
     /**
      * Settings of the field, depending on `column_name`: for `dob` the age limit; for `address` `{"format_type": "simple" | "structured"}`; for a custom field `{"type": "text" | "choice", "items": [{"key": …, "value": …}]}` with the options of a choice field. `[]` or `null` when not set.
      */
-    field_options?: ExtraFieldAgeLimit;
+    field_options: ExtraFieldAgeLimit | {
+        [key: string]: unknown;
+    } | Array<unknown>;
 };
 
 /**
@@ -3120,29 +3109,29 @@ export type ExtraFieldAgeLimit = {
 };
 
 export type FeedbackQuestion = {
-    course_id?: Id;
-    company_id?: Id;
-    question_id?: Id;
+    course_id: Id;
+    company_id: Id;
+    question_id: Id;
     /**
      * Includes the question in the provisional feedback request sent while the class is running.
      */
-    question_active_during?: boolean;
+    question_active_during: boolean;
     /**
      * Includes the question in the feedback request sent after the class has ended.
      */
-    question_active_after?: boolean;
+    question_active_after: boolean;
     /**
      * The client must answer a mandatory question to submit the feedback form. It is always part of the programme's feedback and cannot be removed from it.
      */
-    is_mandatory?: boolean;
+    is_mandatory: boolean;
     /**
      * The question. For Zooza's built-in questions this is a key (for example `company_rating`, `trainer_rating`, `note`) to be shown as translated text; for a question the company wrote, its own text.
      */
-    name?: string;
+    name: string;
     /**
      * Kind of answer: `nps` (a 0 to 10 rating) or `text` (free text).
      */
-    type?: 'nps' | 'text' | (string & {});
+    type: 'nps' | 'text' | (string & {});
 };
 
 /**
@@ -3166,49 +3155,49 @@ export type Agreement = {
      * Agreement version ID
      *
      */
-    id?: number;
+    id: number;
     /**
      * Agreement ID
      *
      */
-    agreement_id?: number;
-    company_id?: CompanyId;
+    agreement_id: number;
+    company_id: CompanyId;
     /**
      * Denotes order in which the agreement will appear in the form
      *
      */
-    order?: number;
+    order: number;
     /**
      * Two-letter lowercase region code the agreement text applies to (e.g. `sk`, `gb`). A company is shown the agreements of its own region; where none exist for that region, the `gb` ones apply.
      */
-    region?: string | null;
+    region: string | null;
     /**
      * Name is shown in the registration form. This is the name of the agreement
      * and can contain *|AGREEMENT_URL|*. If present, this var needs to be replaced with url: https://agreements.zooza.app/{ID}.
      * Should you want to display agreement inline within the registration form, use also Title and Description for full text of the agreement.
      *
      */
-    name?: string | null;
+    name: string | null;
     /**
      * Title is shown to user when displaying agreement's detail.
      *
      */
-    title?: string | null;
+    title: string | null;
     /**
      * Description is shown to user when displaying agreement's detail.
      *
      */
-    description?: string | null;
+    description: string | null;
     /**
      * All mandatory agreements need to be posted back to API (with full object containing title, description and name).
      * Non-mandatory agreements should be sent only when given consent (e.g. Radio button is selected or checkbox is selected). 1 = mandatory, 0 = optional.
      */
-    mandatory?: number | null;
+    mandatory: number | null;
     /**
      * Date from which this agreement version is valid
      *
      */
-    valid_from?: string | null;
+    valid_from: string | null;
     /**
      * Type of form input used to give consent with agreement.
      * *none: No input is used. The consent is given by clicking the Register button
@@ -3216,7 +3205,7 @@ export type Agreement = {
      * *checkbox: Checkbox is shown to user. If mandatory, checkbox needs to be checked
      *
      */
-    type?: 'none' | 'radio' | 'checkbox' | null | (string & {});
+    type: 'none' | 'radio' | 'checkbox' | null | (string & {});
     /**
      * Denotes to which application this agreement is targeted.
      * *registration: When doing POST/registrations
@@ -3224,256 +3213,256 @@ export type Agreement = {
      * *feedback: When doing POST/feedback_requests
      *
      */
-    for?: 'registration' | 'checkout' | 'feedback' | null | (string & {});
+    for: 'registration' | 'checkout' | 'feedback' | null | (string & {});
     /**
      * What the consent is for; shared by every version of the agreement. `system`: a Zooza platform consent. `general`: unclassified (the default). `terms`: terms and conditions, house rules and declarations. `privacy`: personal-data processing notice. `marketing`: permission to send marketing. `media`: photo and video capture and publication.
      */
-    category?: 'system' | 'general' | 'terms' | 'privacy' | 'marketing' | 'media' | null | (string & {});
+    category: 'system' | 'general' | 'terms' | 'privacy' | 'marketing' | 'media' | null | (string & {});
     /**
      * When this agreement version was created.
      */
-    created?: string | null;
+    created: string | null;
     /**
      * When this agreement version was last updated.
      */
-    updated?: string | null;
+    updated: string | null;
     /**
      * Where the agreement applies: `everyone` (always shown) or `course` (only for the programmes listed in `courses`).
      */
-    apply_for?: 'everyone' | 'course' | null | (string & {});
+    apply_for: 'everyone' | 'course' | null | (string & {});
     /**
      * `true`: the agreement is shown on the forms of the company's Zooza Sites website.
      */
-    sites?: boolean;
+    sites: boolean;
     /**
      * Logo URL of the company the agreement belongs to.
      */
-    logo?: string | null;
+    logo: string | null;
 };
 
 export type Venue = {
     /**
      * Id of the venue.
      */
-    id?: number;
+    id: number;
     /**
      * Id of the company the venue belongs to.
      */
-    company_id?: number;
+    company_id: number;
     /**
      * Number of scheduled sessions at the venue dated from 6 months ago to 1 year ahead. Recalculated daily.
      */
-    events?: number;
+    events: number;
     /**
      * Number of scheduled sessions at the venue in the next 3 months. Recalculated daily.
      */
-    upcoming?: number;
+    upcoming: number;
     /**
      * Name of the venue.
      */
-    name?: string | null;
+    name: string | null;
     /**
      * Street address of the venue.
      */
-    street?: string | null;
+    street: string | null;
     /**
      * Area of the city the venue is in (free text).
      */
-    region?: string | null;
+    region: string | null;
     /**
      * City of the venue.
      */
-    city?: string | null;
+    city: string | null;
     /**
      * When the venue was created (`YYYY-MM-DD HH:MM:SS`).
      */
-    created?: string | null;
+    created: string | null;
     /**
      * When the venue was last modified (`YYYY-MM-DD HH:MM:SS`).
      */
-    modified?: string | null;
+    modified: string | null;
     /**
      * Status of the venue. `active`: in use. `inactive`: switched off. `deleted`: deleted. Lists return `active` venues unless a `status` filter is given.
      */
-    status?: 'active' | 'inactive' | 'deleted' | null | (string & {});
+    status: 'active' | 'inactive' | 'deleted' | null | (string & {});
     /**
      * ISO 3166-2 code of the region whose holidays are skipped when sessions are scheduled at the venue, together with national holidays (e.g. `SK-BL`). `null` or empty when not set.
      */
-    subdivision?: string | null;
+    subdivision: string | null;
     /**
      * Display label of the venue: `name`, `street`, `region` and `city` joined with commas, skipping empty parts.
      */
-    place?: string | null;
+    place: string | null;
     /**
      * Venue reference in the `{place_id}_{room_id}` form used by booking-form filters, with room `0` (the whole venue), e.g. `12_0`.
      */
-    pid?: string | null;
+    pid: string | null;
     /**
      * Link to the company's default booking form filtered to this venue. Empty when the company has no booking form.
      */
-    __calc__registration_url?: string | null;
+    __calc__registration_url: string | null;
     /**
      * Venue details shown to clients.
      */
-    about?: string | null;
+    about: string | null;
     /**
      * Directions to help clients find the venue.
      */
-    instructions?: string | null;
+    instructions: string | null;
     /**
      * Postal code of the venue.
      */
-    zip?: string | null;
+    zip: string | null;
     /**
      * Link between the venue and a Google Business Profile location, used for review requests. `unlinked`: no location. `unverified`: linked to a location that Google has not verified yet, so there is no review link. `linked`: linked to a verified location; `google_review_url` is set.
      */
-    google_review_link_status?: 'unlinked' | 'linked' | 'unverified' | null | (string & {});
+    google_review_link_status: 'unlinked' | 'linked' | 'unverified' | null | (string & {});
     /**
      * Google Business Profile resource name of the linked location (`accounts/{account}/locations/{location}`); `null` when unlinked.
      */
-    google_location_resource?: string | null;
+    google_location_resource: string | null;
     /**
      * Link where clients can leave a Google review of the venue; set only when `google_review_link_status` is `linked`.
      */
-    google_review_url?: string | null;
+    google_review_url: string | null;
     /**
      * Name of the linked Google location, as last read from Google.
      */
-    google_location_title?: string | null;
+    google_location_title: string | null;
     /**
      * Address of the linked Google location, as last read from Google.
      */
-    google_location_address?: string | null;
+    google_location_address: string | null;
     /**
      * When the Google link was last written (linked, submitted to Google, or its verification status refreshed); `null` when the venue is unlinked.
      */
-    google_linked_at?: string | null;
+    google_linked_at: string | null;
     /**
      * Latitude of the venue, in decimal degrees.
      */
-    latitude?: number;
+    latitude: number;
     /**
      * Longitude of the venue, in decimal degrees.
      */
-    longitude?: number;
+    longitude: number;
     /**
      * Returned as stored.
      */
-    subdivisions?: unknown;
+    subdivisions: unknown;
     /**
      * Rooms at this venue.
      */
-    rooms?: Array<unknown> | null;
+    rooms: Array<unknown> | null;
 };
 
 export type BillingPeriod = {
     /**
      * Id of the billing period. Classes refer to it as `billing_period_id`.
      */
-    id?: number;
+    id: number;
     /**
      * Id of the company the billing period belongs to.
      */
-    company_id?: number;
+    company_id: number;
     /**
      * Name of the billing period, e.g. `Autumn 2026` or `2026/2027`.
      */
-    name?: string | null;
+    name: string | null;
     /**
      * First day of the billing period (`YYYY-MM-DD`). `null` when not set.
      */
-    period_start?: string | null;
+    period_start: string | null;
     /**
      * Last day of the billing period (`YYYY-MM-DD`). `null` when not set.
      */
-    period_end?: string | null;
+    period_end: string | null;
     /**
      * When the billing period was created (`YYYY-MM-DD HH:MM:SS`).
      */
-    created?: string | null;
+    created: string | null;
     /**
      * When the billing period was last modified (`YYYY-MM-DD HH:MM:SS`).
      */
-    modified?: string | null;
+    modified: string | null;
     /**
      * Whether the billing period is active. Classes can be filtered by it (`billing_period_active` on `GET /schedules`).
      */
-    active?: boolean;
+    active: boolean;
 };
 
 export type User = {
     /**
      * Id of the user.
      */
-    id?: number;
+    id: number;
     /**
      * The user's first name.
      */
-    first_name?: string | null;
+    first_name: string | null;
     /**
      * The user's last name.
      */
-    last_name?: string | null;
+    last_name: string | null;
     /**
      * The user's email address.
      */
-    email?: string | null;
+    email: string | null;
     /**
      * The user's phone number.
      */
-    phone?: string | null;
+    phone: string | null;
     /**
      * When the user account was created (`YYYY-MM-DD HH:MM:SS`).
      */
-    created?: string | null;
+    created: string | null;
     /**
      * When the user account was last updated (`YYYY-MM-DD HH:MM:SS`).
      */
-    updated?: string | null;
+    updated: string | null;
     /**
      * URL of the user's profile picture; `null` or empty when none is set.
      */
-    avatar?: string | null;
+    avatar: string | null;
     /**
      * When the user verified their email address; `null` when not verified.
      */
-    email_verified_at?: string | null;
+    email_verified_at: string | null;
     /**
      * When the user verified their phone number; `null` when not verified.
      */
-    phone_verified_at?: string | null;
+    phone_verified_at: string | null;
     /**
      * When the address was marked as rejected; `null` when it is not rejected, or when it was rejected before this was recorded.
      */
-    email_rejected_at?: string | null;
+    email_rejected_at: string | null;
     /**
      * From when an admin may clear the rejection, as far as waiting times go; `null` when the address is not rejected, or when there is nothing to wait for. A clear can still be refused for other reasons.
      */
-    email_rejected_clearable_from?: string | null;
+    email_rejected_clearable_from: string | null;
     /**
      * Why the address was rejected, as the email provider reported it: `soft-bounce` (for example a full mailbox), `hard-bounce` (the address does not exist), `spam`, `unsub`, `global-block`, or another provider value. `null` when the address is not rejected or the reason is not known.
      */
-    email_rejected_reason?: string | null;
+    email_rejected_reason: string | null;
     /**
      * Whether the user agrees to receive feedback requests (NPS surveys and review requests). When `false`, none are sent.
      */
-    feedback?: boolean;
+    feedback: boolean;
     /**
      * Whether the user has verified their email address.
      */
-    email_verified?: boolean;
+    email_verified: boolean;
     /**
      * Whether the user has verified their phone number.
      */
-    phone_verified?: boolean;
+    phone_verified: boolean;
     /**
      * Whether email to the user's address bounced or was rejected. While `true`, no email is sent to the user. Cleared when the address changes, when a later email is delivered, or by an admin.
      */
-    email_rejected?: boolean;
+    email_rejected: boolean;
     /**
      * Whether the rejection is of a kind an admin may clear. `false` for a hard bounce, spam complaint, unsubscribe or block, and when the address is not rejected. Waiting times are in `email_rejected_clearable_from`.
      */
-    email_rejected_clearable?: boolean;
+    email_rejected_clearable: boolean;
     /**
      * The user's membership in the requesting company (role, created, updated).
      */
@@ -3486,24 +3475,24 @@ export type UserRole = {
     /**
      * Id of the membership record.
      */
-    id?: number;
-    company_id?: CompanyId;
+    id: number;
+    company_id: CompanyId;
     /**
      * Id of the user.
      */
-    user_id?: number;
+    user_id: number;
     /**
      * The user's role in the company. `owner`: company owner. `main_member`: main instructor. `member`: instructor. `external_member`: external instructor. `assistant`: assistant. `receptionist`: receptionist. `customer`: client. `inactive`: deactivated staff member. `inactive_customer`: deactivated client. Users with an inactive role cannot sign in to the company.
      */
-    role?: 'owner' | 'main_member' | 'member' | 'external_member' | 'assistant' | 'receptionist' | 'customer' | 'inactive' | 'inactive_customer' | (string & {});
+    role: 'owner' | 'main_member' | 'member' | 'external_member' | 'assistant' | 'receptionist' | 'customer' | 'inactive' | 'inactive_customer' | (string & {});
     /**
      * When the user joined the company.
      */
-    created?: string;
+    created: string;
     /**
      * When the membership was last changed (for example the role).
      */
-    updated?: string;
+    updated: string;
 };
 
 /**
@@ -3525,87 +3514,87 @@ export type Payment = {
     /**
      * Id of the ledger entry.
      */
-    id?: number;
+    id: number;
     /**
      * Id of what the entry belongs to: a registration when `order_type` is `course`, a product order when it is `product`.
      */
-    order_id?: number;
+    order_id: number;
     /**
      * Variable symbol the payment was made with, as the bank or the company recorded it. Usually the registration or order id.
      */
-    variable_symbol?: number;
+    variable_symbol: number;
     /**
      * Amount in `currency`. Money received is positive; charges (fees, instalments, product prices) and refunds are negative, because the ledger records what the client owes as negative and what they paid as positive.
      */
-    amount?: number;
+    amount: number;
     /**
      * `course`: `order_id` is a registration. `product`: `order_id` is a product order.
      */
-    order_type?: 'course' | 'product' | null | (string & {});
+    order_type: 'course' | 'product' | null | (string & {});
     /**
      * Date the entry was recorded in Zooza (`YYYY-MM-DD`).
      */
-    posting_date?: string | null;
+    posting_date: string | null;
     /**
      * Date the money reached the bank account (`YYYY-MM-DD`), when the bank or payment provider reports it: payments from GoCardless and from imported bank statements. For a payment matched from a bank notification e-mail, and for entries without a bank transfer (cash, corrections, charges), it is the day the entry was recorded. The `start`, `end` and `month` filters and the default order use this date.
      */
-    value_date?: string | null;
+    value_date: string | null;
     /**
      * Due date the entry was recorded with, if any (`YYYY-MM-DD`).
      */
-    due_date?: string | null;
+    due_date: string | null;
     /**
      * Reference the payer gave, as the bank reported it.
      */
-    payers_reference?: string | null;
+    payers_reference: string | null;
     /**
      * The bank's reference of the transaction.
      */
-    payers_bank_reference?: string | null;
+    payers_bank_reference: string | null;
     /**
      * Currency code, e.g. `EUR`.
      */
-    currency?: string | null;
+    currency: string | null;
     /**
      * Kind of entry, compared without regard to case: many entries are stored in upper case (`CREDIT_VIA_TRANSFER`, `CREDIT`). Money received: `credit` (cash), `credit_via_transfer` (bank transfer), `direct_debit`, and card payments (`stripe_connect`, `stripe`, `cardpay`, `global_payments`, `gp_webpay` and other card providers). Charges and corrections: `course_payment`, `course_payment_correction`, `additional_course_payment`, `additional_course_payment_correction`, `product_payment`, `product_payment_correction`, `registration_fee`, `registration_fee_correction`, `payment_schedule` (an instalment), `discount`, `discount_correction`, `credit_correction`, `refund`. Transfers between linked bookings: `management_transfer_debt`, `management_transfer_debt_correction`, `management_transfer_credit`, `management_transfer_credit_correction`.
      */
-    transaction_type?: string | null;
+    transaction_type: string | null;
     /**
      * Note the company wrote on the entry.
      */
-    note?: string | null;
+    note: string | null;
     /**
      * Message for the recipient, as the bank reported it.
      */
-    information_for_beneficiary?: string | null;
+    information_for_beneficiary: string | null;
     /**
      * BIC of the payer's bank, when known.
      */
-    bic?: string | null;
+    bic: string | null;
     /**
      * IBAN the money came from, when known.
      */
-    payers_iban?: string | null;
+    payers_iban: string | null;
     /**
      * Where the entry came from: `automatic` (written by Zooza, e.g. an instalment or an online payment), `inbound` (matched from the bank), `manual` (entered by the company), `import` (imported from a file). Older entries may carry other values.
      */
-    origin?: string | null;
+    origin: string | null;
     /**
      * E-mail of the user who recorded the entry, or the process that wrote it.
      */
-    created_by?: string | null;
+    created_by: string | null;
     /**
      * E-mail of the user who last changed the entry.
      */
-    modified_by?: string | null;
+    modified_by: string | null;
     /**
      * When the entry was recorded (`YYYY-MM-DD HH:MM:SS`).
      */
-    created?: string | null;
+    created: string | null;
     /**
      * When the entry was last changed (`YYYY-MM-DD HH:MM:SS`).
      */
-    modified?: string | null;
+    modified: string | null;
     registrations?: RegistrationDetail;
     orders?: ProductOrder;
     payment_request?: PaymentRequest;
@@ -3615,317 +3604,391 @@ export type ProductOrder = {
     /**
      * Id of the product order.
      */
-    id?: number;
+    id: number;
     /**
      * Id of the product ordered.
      */
-    product_id?: number;
+    product_id: number;
     /**
      * Id of the client who ordered.
      */
-    user_id?: number;
+    user_id: number;
     /**
      * Id of the company.
      */
-    company_id?: number;
+    company_id: number;
     /**
      * When the order's payments are recorded on another booking: the id of that booking (see `payments_managed_by_type`); `0` otherwise.
      */
-    payments_managed_by?: number;
+    payments_managed_by: number;
     /**
      * Id of the parent order when this order was created under another one; `0` otherwise.
      */
-    parent?: number;
+    parent: number;
     /**
      * State of the order: `new`, `pending` (waiting for an online payment to finish), `completed` or `deleted`.
      */
-    status?: string | null;
+    status: string | null;
     /**
      * How far the order is paid: `no_debt` (nothing to pay), `unpaid`, `partially_paid`, `paid`, `overpaid`. `null` on older orders.
      */
-    payment_status?: string | null;
+    payment_status: string | null;
     /**
      * Kind of booking `payments_managed_by` points to: `course` (a registration) or `product` (a product order).
      */
-    payments_managed_by_type?: 'course' | 'product' | null | (string & {});
+    payments_managed_by_type: 'course' | 'product' | null | (string & {});
     /**
      * When the order was created (`YYYY-MM-DD HH:MM:SS`).
      */
-    created?: string | null;
+    created: string | null;
     /**
      * When the order was last changed (`YYYY-MM-DD HH:MM:SS`).
      */
-    modified?: string | null;
+    modified: string | null;
     /**
      * Full name of the client.
      */
-    __users__full_name?: string | null;
+    __users__full_name: string | null;
     /**
      * First name of the client.
      */
-    __users__first_name?: string | null;
+    __users__first_name: string | null;
     /**
      * Last name of the client.
      */
-    __users__last_name?: string | null;
+    __users__last_name: string | null;
     /**
      * Phone of the client.
      */
-    __users__phone?: string | null;
+    __users__phone: string | null;
     /**
      * E-mail of the client.
      */
-    __users__email?: string | null;
+    __users__email: string | null;
     /**
      * How the order was created; `null` for orders from the online shop.
      */
-    origin?: string | null;
+    origin: string | null;
     /**
      * Name of the product.
      */
-    __products__name?: string | null;
+    __products__name: string | null;
     /**
      * Currency code, e.g. `EUR`.
      */
-    currency?: string | null;
+    currency: string | null;
     /**
      * What the client owes for the order, as a negative amount.
      */
-    __calc__debt?: number;
+    __calc__debt: number;
     /**
      * What the client has paid for the order.
      */
-    __calc__paid?: number;
+    __calc__paid: number;
     /**
      * Paid minus owed: negative while something is due, `0` when settled, positive when overpaid.
      */
-    __calc__balance?: number;
+    __calc__balance: number;
     /**
      * Exchange rate to the company's currency at the time of the order; `1` in the same currency.
      */
-    currency_rate?: number;
+    currency_rate: number;
 };
 
 export type BankTransaction = {
     /**
      * Id of the bank transaction.
      */
-    id?: number;
+    id: number;
     /**
      * Id of the bank notification e-mail the transaction was read from; `0` when it came another way (GoCardless, a statement import).
      */
-    inbound_id?: number;
+    inbound_id: number;
     /**
      * Id of the company.
      */
-    company_id?: number;
+    company_id: number;
     /**
      * Id of the company's billing profile whose bank account received the money; `0` or `null` when not known.
      */
-    invoice_profile_id?: number;
+    invoice_profile_id: number;
     /**
      * Id of the booking the transaction was matched to (see `order_type`); `0` when not matched.
      */
-    order_id?: number;
+    order_id: number;
     /**
      * Id of the payment recorded from this transaction (`GET /payments/{ID}`); `0` when none.
      */
-    payment_id?: number;
+    payment_id: number;
     /**
      * Id of an earlier transaction the assistant thinks this one duplicates; `0` when none.
      */
-    llm_duplicate_of?: number;
+    llm_duplicate_of: number;
     /**
      * `1` when an invoice is to be issued for the payment recorded from this transaction (set on statement imports).
      */
-    create_invoice?: number;
+    create_invoice: number;
     /**
      * Id of the company's rule that set the transaction aside; `0` when none.
      */
-    ignored_by_filter_id?: number;
+    ignored_by_filter_id: number;
     /**
      * Id of an existing rule that already covers transactions like this one; `0` when none.
      */
-    covered_by_filter_id?: number;
+    covered_by_filter_id: number;
     /**
      * Id of the remembered payer account that matched the transaction; `null` when it was matched another way.
      */
-    paired_by_payer_account_id?: number | null;
-    /**
-     * Amount received.
-     */
-    amount?: number;
-    /**
-     * The assistant's confidence in its suggestion, from `0` to `1`.
-     */
-    llm_confidence?: number;
-    /**
-     * IBAN the money came from, when the bank reports it.
-     */
-    payers_iban?: string | null;
-    /**
-     * Message of the transfer, as the bank reported it.
-     */
-    note?: string | null;
-    /**
-     * Where Zooza read the transaction from: a bank's notification e-mails (e.g. `tatra_banka`, `vub`, `slsp`, `csob`, `csobcz`, `fio`, `fiocz`, `kbcz`, `rfcz`), `go_cardless` (bank connection), or `csv` (an imported statement).
-     */
-    provider?: string | null;
-    /**
-     * When Zooza received the transaction (`YYYY-MM-DD HH:MM:SS`).
-     */
-    created?: string | null;
-    /**
-     * Date of the transaction (`YYYY-MM-DD`): the bank's booking date for GoCardless and imported statements, the day of the notification e-mail otherwise. The `start` and `end` filters use this date.
-     */
-    posting_date?: string | null;
-    /**
-     * Where the transaction is in matching: `new` (not matched yet), `staging` (being matched), `paired` (matched to a booking and recorded as a payment, see `payment_id`), `ignore` (set aside, not a client payment) or `error` (could not be processed).
-     */
-    status?: 'new' | 'ignore' | 'paired' | 'staging' | 'error' | null | (string & {});
-    /**
-     * `course`: `order_id` is a registration. `product`: a product order. `not_set`: not matched to a booking yet.
-     */
-    order_type?: 'course' | 'product' | 'not_set' | null | (string & {});
-    /**
-     * The bank's or provider's id of the transaction, when it gives one.
-     */
-    transaction_id?: string | null;
-    /**
-     * What Zooza's matching assistant suggested: `pair` (match to a booking), `manual` (leave to a person), `ignore` (not a client payment); `null` when it did not look at the transaction.
-     */
-    llm_decision?: string | null;
-    /**
-     * The assistant's reasoning, in English.
-     */
-    llm_reasoning_en?: string | null;
-    /**
-     * The assistant's reasoning, in the company's language.
-     */
-    llm_reasoning_locale?: string | null;
-    /**
-     * When the assistant looked at the transaction (`YYYY-MM-DD HH:MM:SS`).
-     */
-    llm_evaluated_at?: string | null;
-    /**
-     * `inbound` (read from the bank) or `import` (from an imported statement).
-     */
-    origin?: string | null;
+    paired_by_payer_account_id: number | null;
     /**
      * `1` when Zooza set the current `status` on its own (matched or set aside), `0` when a person did, `null` while it is still `new`.
      */
-    paired_automatically?: string | null;
+    paired_automatically: number | null;
+    /**
+     * Amount received.
+     */
+    amount: number;
+    /**
+     * The assistant's confidence in its suggestion, from `0` to `1`.
+     */
+    llm_confidence: number;
+    /**
+     * IBAN the money came from, when the bank reports it.
+     */
+    payers_iban: string | null;
+    /**
+     * Message of the transfer, as the bank reported it.
+     */
+    note: string | null;
+    /**
+     * Where Zooza read the transaction from: a bank's notification e-mails (e.g. `tatra_banka`, `vub`, `slsp`, `csob`, `csobcz`, `fio`, `fiocz`, `kbcz`, `rfcz`), `go_cardless` (bank connection), or `csv` (an imported statement).
+     */
+    provider: string | null;
+    /**
+     * When Zooza received the transaction (`YYYY-MM-DD HH:MM:SS`).
+     */
+    created: string | null;
+    /**
+     * Date of the transaction (`YYYY-MM-DD`): the bank's booking date for GoCardless and imported statements, the day of the notification e-mail otherwise. The `start` and `end` filters use this date.
+     */
+    posting_date: string | null;
+    /**
+     * Where the transaction is in matching: `new` (not matched yet), `staging` (being matched), `paired` (matched to a booking and recorded as a payment, see `payment_id`), `ignore` (set aside, not a client payment) or `error` (could not be processed).
+     */
+    status: 'new' | 'ignore' | 'paired' | 'staging' | 'error' | null | (string & {});
+    /**
+     * `course`: `order_id` is a registration. `product`: a product order. `not_set`: not matched to a booking yet.
+     */
+    order_type: 'course' | 'product' | 'not_set' | null | (string & {});
+    /**
+     * The bank's or provider's id of the transaction, when it gives one.
+     */
+    transaction_id: string | null;
+    /**
+     * What Zooza's matching assistant suggested: `pair` (match to a booking), `manual` (leave to a person), `ignore` (not a client payment); `null` when it did not look at the transaction.
+     */
+    llm_decision: string | null;
+    /**
+     * The assistant's reasoning, in English.
+     */
+    llm_reasoning_en: string | null;
+    /**
+     * The assistant's reasoning, in the company's language.
+     */
+    llm_reasoning_locale: string | null;
+    /**
+     * When the assistant looked at the transaction (`YYYY-MM-DD HH:MM:SS`).
+     */
+    llm_evaluated_at: string | null;
+    /**
+     * `inbound` (read from the bank) or `import` (from an imported statement).
+     */
+    origin: string | null;
     /**
      * Outcome of offering a rule from this transaction: `created`, `rejected_existing_filter` (a rule already covers it), `rejected_legitimate` (it is a real client payment); `null` when none was offered.
      */
-    filter_creation_status?: string | null;
+    filter_creation_status: string | null;
     /**
      * The transaction as Zooza received it (for an e-mail, its text).
      */
-    original_transaction_data?: unknown;
+    original_transaction_data: unknown;
     /**
      * What Zooza found when reading the transaction (which checks passed).
      */
-    parser_log?: unknown;
+    parser_log: unknown;
     /**
      * Other bookings the assistant considered.
      */
-    llm_alternative_targets?: unknown;
+    llm_alternative_targets: unknown;
+    /**
+     * `true` when Zooza matched the transaction by the payer's name in the bank text (a bank that sends no payer IBAN), with the exact amount the booking owed.
+     */
+    paired_by_name: boolean;
     /**
      * The registration the transaction was matched to; `null` when it is not matched to one.
      */
-    registration?: RegistrationDetail | null;
+    registration: RegistrationDetail | null;
+    /**
+     * Likely bookings for a transaction still waiting to be matched (`status` `new`), best first; `[]` when there are none or the transaction is no longer `new`. A suggestion whose booking was cancelled, deleted or no longer owes anything is left out.
+     */
+    suggestions: Array<{
+        /**
+         * Id of the customer.
+         */
+        user_id?: number;
+        /**
+         * Id of the booking (see `order_type`); `null` when only the customer is suggested.
+         */
+        order_id?: number | null;
+        /**
+         * `course`: `order_id` is a registration. `product`: a product order. `null` with no booking.
+         */
+        order_type?: 'course' | 'product' | null | (string & {});
+        /**
+         * Name of the customer.
+         */
+        customer_name?: string | null;
+        /**
+         * Name of the attendee of a registration; `null` for a product order.
+         */
+        attendee_name?: string | null;
+        /**
+         * Name of the programme.
+         */
+        course_name?: string | null;
+        /**
+         * Name of the class.
+         */
+        schedule_name?: string | null;
+        /**
+         * When the class runs; `null` without a class.
+         */
+        schedule_summary?: {
+            /**
+             * Days of the week of its sessions, ISO numbers (`1` = Monday).
+             */
+            weekdays?: Array<number>;
+            /**
+             * Start time, `HH:MM`.
+             */
+            time?: string | null;
+            /**
+             * Length of a session in minutes.
+             */
+            duration?: number | null;
+        } | null;
+        /**
+         * The booking's balance at the time of the request; negative while it owes.
+         */
+        balance?: number | null;
+        /**
+         * Currency of `balance`.
+         */
+        currency?: string;
+        /**
+         * What found it: `learned_text` (the payer's bank text matched a booking before), `name` (the payer's name), `pairer` (the reference, customer id or known account, held back for a check), `agent` (Zooza's matching assistant).
+         */
+        source?: 'learned_text' | 'name' | 'pairer' | 'agent' | (string & {});
+        /**
+         * Why it was not matched automatically: `namesake` (another customer has the same surname), `several_customers` (the text fits several customers), `amount_differs_from_balance`, `several_owing_bookings`, `nothing_owing`, `held_for_review` (held back as a possible duplicate), `agent_proposal` (suggested by the assistant).
+         */
+        reason?: 'namesake' | 'several_customers' | 'amount_differs_from_balance' | 'several_owing_bookings' | 'nothing_owing' | 'held_for_review' | 'agent_proposal' | (string & {});
+        /**
+         * Position in the list, `1` first.
+         */
+        rank?: number;
+    }>;
 };
 
 export type Refund = {
     /**
      * Id of the refund entry in the payments ledger (`GET /payments/{ID}`).
      */
-    id?: number;
+    id: number;
     /**
      * Id of the booking refunded (see `order_type`).
      */
-    order_id?: number;
+    order_id: number;
     /**
      * Id of the payment the refund returns money from (`GET /payments/{ID}`), when known.
      */
-    variable_symbol?: number;
+    variable_symbol: number;
     /**
      * Id of the online payment refunded through its payment provider; `null` or `0` for refunds made outside a payment provider.
      */
-    payment_request_id?: number;
+    payment_request_id: number;
     /**
      * Amount refunded, always negative (money going back to the client).
      */
-    amount?: number;
+    amount: number;
     /**
      * `course`: `order_id` is a registration. `product`: a product order.
      */
-    order_type?: 'course' | 'product' | null | (string & {});
+    order_type: 'course' | 'product' | null | (string & {});
     /**
      * Date the refund was recorded (`YYYY-MM-DD`).
      */
-    posting_date?: string | null;
+    posting_date: string | null;
     /**
      * Date of the refund for the books (`YYYY-MM-DD`). The `start` and `end` filters use this date.
      */
-    value_date?: string | null;
+    value_date: string | null;
     /**
      * Due date, if any (`YYYY-MM-DD`).
      */
-    due_date?: string | null;
+    due_date: string | null;
     /**
      * Currency code, e.g. `EUR`.
      */
-    currency?: string | null;
+    currency: string | null;
     /**
      * Always `refund`.
      */
-    transaction_type?: string | null;
+    transaction_type: string | null;
     /**
      * Note written on the refund.
      */
-    note?: string | null;
+    note: string | null;
     /**
      * Where the entry came from, e.g. `automatic` (written by Zooza) or `manual` (entered by the company).
      */
-    origin?: string | null;
+    origin: string | null;
     /**
      * Who recorded the refund: a user id, an e-mail, or the process that wrote it.
      */
-    created_by?: string | null;
+    created_by: string | null;
     /**
      * When the refund was recorded (`YYYY-MM-DD HH:MM:SS`).
      */
-    created?: string | null;
+    created: string | null;
     /**
      * When it was last changed (`YYYY-MM-DD HH:MM:SS`).
      */
-    modified?: string | null;
+    modified: string | null;
     /**
      * Result of the provider refund: `ok`, `fail` or `pending`; `null` when the refund did not go through a payment provider.
      */
-    status?: string | null;
+    status: string | null;
     /**
      * Always `zooza`: the entry is from the Zooza ledger.
      */
-    provider?: string | null;
+    provider: string | null;
     /**
      * How the refunded payment was made, e.g. `stripe_connect`, `go_cardless`, `global_payments`, `course_payment`; `null` when not known.
      */
-    original_payment_method?: string | null;
+    original_payment_method: string | null;
     /**
      * `full` (the whole payment) or `partial`; `null` when not known.
      */
-    refund_kind?: string | null;
+    refund_kind: string | null;
     /**
      * `gateway` (refunded through the payment provider) or `administrative` (recorded in Zooza, money returned another way); `null` for older refunds.
      */
-    source?: string | null;
+    source: string | null;
     /**
      * The payment provider's id of the refund, when it gives one.
      */
-    provider_refund_id?: string | null;
+    provider_refund_id: string | null;
     registrations?: RegistrationDetail;
     orders?: ProductOrder;
 };
@@ -3934,178 +3997,178 @@ export type PaymentRefund = {
     /**
      * Id of the refund.
      */
-    id?: number;
+    id: number;
     /**
      * Id of the payment refunded (`GET /payments/{ID}`).
      */
-    payment_id?: number;
+    payment_id: number;
     /**
      * Id of the booking refunded (see `order_type`).
      */
-    order_id?: number;
+    order_id: number;
     /**
      * Id of the online payment refunded through its payment provider; `0` when none.
      */
-    payment_request_id?: number;
+    payment_request_id: number;
     /**
      * Id of the company.
      */
-    company_id?: number;
+    company_id: number;
     /**
      * The provider's error code when `result` is `fail`; `0` otherwise.
      */
-    error_code?: number;
+    error_code: number;
     /**
      * Id of the user who made the refund.
      */
-    created_by?: number;
+    created_by: number;
     /**
      * `course`: `order_id` is a registration. `product`: a product order.
      */
-    order_type?: string | null;
+    order_type: string | null;
     /**
      * `ok` (refunded), `fail` (the provider refused, see `error_code`) or `pending` (waiting for the provider).
      */
-    result?: 'ok' | 'fail' | 'pending' | null | (string & {});
+    result: 'ok' | 'fail' | 'pending' | null | (string & {});
     /**
      * What Zooza sent to the provider.
      */
-    request?: string | null;
+    request: string | null;
     /**
      * What the provider answered.
      */
-    response?: string | null;
+    response: string | null;
     /**
      * Signature of the provider exchange, for providers that sign it.
      */
-    sign?: string | null;
+    sign: string | null;
     /**
      * Payment provider of the refund: `besteron`, `tatra_banka`, `stripe_connect`, `go_cardless`, `global_payments` or `gp_webpay`.
      */
-    provider?: 'besteron' | 'tatra_banka' | 'stripe_connect' | 'go_cardless' | 'global_payments' | 'gp_webpay' | null | (string & {});
+    provider: 'besteron' | 'tatra_banka' | 'stripe_connect' | 'go_cardless' | 'global_payments' | 'gp_webpay' | null | (string & {});
     /**
      * `gateway` (refunded through the payment provider) or `administrative` (recorded in Zooza, money returned another way).
      */
-    source?: 'gateway' | 'administrative' | null | (string & {});
+    source: 'gateway' | 'administrative' | null | (string & {});
     /**
      * When the refund was made (`YYYY-MM-DD HH:MM:SS`).
      */
-    created?: string | null;
+    created: string | null;
     /**
      * When it was last changed (`YYYY-MM-DD HH:MM:SS`).
      */
-    updated?: string | null;
+    updated: string | null;
     /**
      * The payment provider's id of the refund, when it gives one.
      */
-    provider_refund_id?: string | null;
+    provider_refund_id: string | null;
     /**
      * Amount refunded, positive.
      */
-    amount?: number;
-    user?: User;
+    amount: number;
+    user: User;
 };
 
 export type RefundRequest = {
     /**
      * Id of the refund request.
      */
-    id?: number;
+    id: number;
     /**
      * Id of the company.
      */
-    company_id?: number;
+    company_id: number;
     /**
      * Id of the booking the refund is asked for (see `order_type`).
      */
-    order_id?: number;
+    order_id: number;
     /**
      * Id of the client who asked.
      */
-    user_id?: number;
+    user_id: number;
     /**
      * Id of the user who approved or denied it; `null` while `pending`.
      */
-    resolved_by?: number | null;
+    resolved_by: number | null;
     /**
      * Amount the company's refund rules give for this request.
      */
-    policy_amount?: number;
+    policy_amount: number;
     /**
      * Amount to refund: `policy_amount`, or the amount the company set when approving (see `amount_overridden`).
      */
-    amount?: number;
+    amount: number;
     /**
      * Most that can be refunded: what the client paid for it.
      */
-    max_refundable?: number;
+    max_refundable: number;
     /**
      * `true` when the company changed the amount when approving.
      */
-    amount_overridden?: boolean;
+    amount_overridden: boolean;
     /**
      * What the request is about, e.g. `credit_id` and `event_id` of the cancelled session.
      */
-    context?: unknown;
+    context: unknown;
     /**
      * `course`: `order_id` is a registration. `product`: a product order.
      */
-    order_type?: string | null;
+    order_type: string | null;
     /**
      * Why the refund is asked for. `additional_session_cancellation`: the client cancelled a purchased additional session.
      */
-    reason?: 'additional_session_cancellation' | null | (string & {});
+    reason: 'additional_session_cancellation' | null | (string & {});
     /**
      * Currency code, e.g. `EUR`.
      */
-    currency?: string | null;
+    currency: string | null;
     /**
      * Which refund rule priced the request.
      */
-    policy_ref?: string | null;
+    policy_ref: string | null;
     /**
      * `pending` (waiting for the company), `approved` or `denied`.
      */
-    status?: 'pending' | 'approved' | 'denied' | null | (string & {});
+    status: 'pending' | 'approved' | 'denied' | null | (string & {});
     /**
      * Note from the client.
      */
-    customer_note?: string | null;
+    customer_note: string | null;
     /**
      * Note from the company, written when deciding.
      */
-    admin_note?: string | null;
+    admin_note: string | null;
     /**
      * When the client asked (`YYYY-MM-DD HH:MM:SS`).
      */
-    created?: string | null;
+    created: string | null;
     /**
      * When the company approved or denied it (`YYYY-MM-DD HH:MM:SS`); `null` while `pending`.
      */
-    resolved_at?: string | null;
+    resolved_at: string | null;
     /**
      * The client who asked; `null` when the account no longer exists.
      */
-    user?: User | null;
+    user: User | null;
 };
 
 export type ScheduledPayment = {
     /**
      * Id of the instalment.
      */
-    id?: number;
+    id: number;
     /**
      * Id of the company.
      */
-    company_id?: number;
+    company_id: number;
     /**
      * Id of the registration's payment plan the instalment is part of.
      */
-    order_payment_schedule_id?: number;
+    order_payment_schedule_id: number;
     /**
      * Id of the registration the instalment belongs to.
      */
-    order_id?: number;
+    order_id: number;
     /**
      * Id of the ledger entry that charged `amount` (`GET /payments/{ID}`); `0` before it is processed.
      */
@@ -4121,27 +4184,27 @@ export type ScheduledPayment = {
     /**
      * Id of the ledger entry of the loyalty discount; `0` when none.
      */
-    loyalty_discount_amount_payment_id?: number;
+    loyalty_discount_amount_payment_id: number;
     /**
      * Day the instalment falls due (`YYYY-MM-DD`). The `from` and `to` filters use this date.
      */
-    scheduled_at?: string | null;
+    scheduled_at: string | null;
     /**
      * Day the client is reminded of it (`YYYY-MM-DD`).
      */
-    notify_at?: string | null;
+    notify_at: string | null;
     /**
      * Day the client is warned it is overdue (`YYYY-MM-DD`).
      */
-    warn_at?: string | null;
+    warn_at: string | null;
     /**
      * `scheduled` (still to come), `processed` (charged to the registration, see `processed`), `canceled` or `deleted`.
      */
-    status?: 'scheduled' | 'canceled' | 'processed' | 'deleted' | null | (string & {});
+    status: 'scheduled' | 'canceled' | 'processed' | 'deleted' | null | (string & {});
     /**
      * When the instalment was charged to the registration (`YYYY-MM-DD HH:MM:SS`); `null` while `scheduled`.
      */
-    processed?: string | null;
+    processed: string | null;
     /**
      * When the instalment was created (`YYYY-MM-DD HH:MM:SS`).
      */
@@ -4149,75 +4212,75 @@ export type ScheduledPayment = {
     /**
      * When it was last changed (`YYYY-MM-DD HH:MM:SS`).
      */
-    updated?: string | null;
+    updated: string | null;
     /**
      * `course`: `order_id` is a registration; every instalment today belongs to one. `product` is reserved for product orders.
      */
-    order_type?: 'course' | 'product' | null | (string & {});
+    order_type: 'course' | 'product' | null | (string & {});
     /**
      * Note on the instalment.
      */
-    amount_note?: string | null;
+    amount_note: string | null;
     /**
      * Note on the discount.
      */
-    discount_amount_note?: string | null;
+    discount_amount_note: string | null;
     /**
      * Note on that discount.
      */
-    schedule_discount_amount_note?: string | null;
+    schedule_discount_amount_note: string | null;
     /**
      * Note on the loyalty discount.
      */
-    loyalty_discount_amount_note?: string | null;
+    loyalty_discount_amount_note: string | null;
     /**
      * Currency code, e.g. `EUR`.
      */
-    currency?: string | null;
+    currency: string | null;
     /**
      * Discount the payment plan gives on this instalment, positive.
      */
-    schedule_discount_amount?: number;
+    schedule_discount_amount: number;
     /**
      * Discount applied to the instalment, positive.
      */
-    discount_amount?: number;
+    discount_amount: number;
     /**
      * Amount of the instalment, negative (what the client owes).
      */
-    amount?: number;
+    amount: number;
     /**
      * Loyalty discount on this instalment, positive.
      */
-    loyalty_discount_amount?: number;
+    loyalty_discount_amount: number;
     /**
      * Exchange rate to the company's currency; `1` in the same currency.
      */
-    currency_rate?: number;
+    currency_rate: number;
     /**
      * Sum of the adjustments made to this instalment.
      */
-    __calc__adjustments_total?: number;
+    __calc__adjustments_total: number;
     /**
      * `true` once the reminder was sent.
      */
-    notified?: boolean;
+    notified: boolean;
     /**
      * `true` once the overdue warning was sent.
      */
-    warned?: boolean;
+    warned: boolean;
     /**
      * `true` once it was sent to be charged to the saved card.
      */
-    sent_to_offline_charge?: boolean;
+    sent_to_offline_charge: boolean;
     /**
      * `true` when the instalment can be charged to the client's saved card.
      */
-    offline_charge_available?: boolean;
+    offline_charge_available: boolean;
     /**
      * What the instalment comes to after its adjustments: `amount` plus `__calc__adjustments_total`, never above `0`.
      */
-    __calc__effective_amount?: number;
+    __calc__effective_amount: number;
     order?: RegistrationDetail;
 };
 
@@ -4225,79 +4288,79 @@ export type PaymentRequest = {
     /**
      * Id of the payment attempt.
      */
-    id?: number;
+    id: number;
     /**
      * Id of the booking paid for (see `order_type`).
      */
-    order_id?: number;
+    order_id: number;
     /**
      * Id of the company.
      */
-    company_id?: number;
+    company_id: number;
     /**
      * Id of the payment recorded when the attempt succeeded (`GET /payments/{ID}`); `0` otherwise.
      */
-    payment_id?: number;
+    payment_id: number;
     /**
      * The payment provider's id of the payment, when it gives a numeric one; `0` otherwise.
      */
-    external_payment_id?: number;
+    external_payment_id: number;
     /**
      * `course`: `order_id` is a registration. `product`: a product order.
      */
-    order_type?: 'course' | 'product' | null | (string & {});
+    order_type: 'course' | 'product' | null | (string & {});
     /**
      * Outcome: `ok` (paid), `fail`, `expired` (not finished in time), `already_processed` (paid by an earlier attempt); `null` while it is still open.
      */
-    result?: string | null;
+    result: string | null;
     /**
      * What the provider answered to that check.
      */
-    check_response?: string | null;
+    check_response: string | null;
     /**
      * `1` once Zooza checked the outcome with the provider.
      */
-    checked?: number | null;
+    checked: number | null;
     /**
      * What Zooza sent to the provider.
      */
-    request?: string | null;
+    request: string | null;
     /**
      * What the provider answered.
      */
-    response?: string | null;
+    response: string | null;
     /**
      * When the attempt started (`YYYY-MM-DD HH:MM:SS`).
      */
-    created?: string | null;
+    created: string | null;
     /**
      * When it last changed (`YYYY-MM-DD HH:MM:SS`).
      */
-    modified?: string | null;
+    modified: string | null;
     /**
      * When the attempt expires if not finished (`YYYY-MM-DD HH:MM:SS`).
      */
-    expires?: string | null;
+    expires: string | null;
     /**
      * Payment provider: `besteron`, `tatra_banka`, `tatra_banka_cz`, `stripe`, `go_cardless`, `stripe_connect`, `fastpay`, `global_payments` or `gp_webpay`.
      */
-    provider?: 'besteron' | 'tatra_banka' | 'tatra_banka_cz' | 'stripe' | 'go_cardless' | 'stripe_connect' | 'fastpay' | 'global_payments' | 'gp_webpay' | null | (string & {});
+    provider: 'besteron' | 'tatra_banka' | 'tatra_banka_cz' | 'stripe' | 'go_cardless' | 'stripe_connect' | 'fastpay' | 'global_payments' | 'gp_webpay' | null | (string & {});
     /**
      * Signature of the provider exchange, for providers that sign it.
      */
-    sign?: string | null;
+    sign: string | null;
     /**
      * `true` when Zooza charged the client's saved card itself (for example an instalment), `false` when the client paid on the provider's page.
      */
-    is_offline_charge?: boolean;
+    is_offline_charge: boolean;
     /**
      * `true` while the provider is still confirming the payment.
      */
-    processing?: boolean;
+    processing: boolean;
     /**
      * Amount asked for.
      */
-    amount?: number;
+    amount: number;
     /**
      * The programme paid for (customer-profile orders only).
      */
@@ -4316,170 +4379,170 @@ export type MessageJob = {
     /**
      * Id of the message job.
      */
-    id?: number;
+    id: number;
     /**
      * Id of the company.
      */
-    company_id?: number;
+    company_id: number;
     /**
      * How many recipients the job has.
      */
-    total_recipients?: number;
+    total_recipients: number;
     /**
      * How many batches the recipients are sent in.
      */
-    total_chunks?: number;
+    total_chunks: number;
     /**
      * Batches whose messages are ready.
      */
-    chunks_prepared?: number;
+    chunks_prepared: number;
     /**
      * Batches already sent.
      */
-    chunks_sent?: number;
+    chunks_sent: number;
     /**
      * Recipients the message was sent to.
      */
-    sent_count?: number;
+    sent_count: number;
     /**
      * Recipients the message could not be sent to.
      */
-    failed_count?: number;
+    failed_count: number;
     /**
      * Recipients left out, for example a duplicate phone number in an SMS job or a push recipient without a usable device.
      */
-    skipped_count?: number;
+    skipped_count: number;
     /**
      * SMS accepted by the provider and waiting for a delivery report. Always `0` for email and push.
      */
-    delivery_pending_count?: number;
+    delivery_pending_count: number;
     /**
      * SMS reported delivered. Always `0` for email and push.
      */
-    delivered_count?: number;
+    delivered_count: number;
     /**
      * SMS reported not delivered. Always `0` for email and push.
      */
-    undelivered_count?: number;
+    undelivered_count: number;
     /**
      * The recipient count above which this job needed approval.
      */
-    approval_threshold?: number;
+    approval_threshold: number;
     /**
      * Id of the user who approved it; `0` when it needed no approval or is not approved yet.
      */
-    approved_by?: number;
+    approved_by: number;
     /**
      * Id of the user who created it.
      */
-    created_by?: number;
+    created_by: number;
     /**
      * `1`: a marketing message, sent only to clients who agreed to marketing messages. `0`: a service message.
      */
-    is_marketing_message?: number;
+    is_marketing_message: number;
     /**
      * How the message is sent: `email`, `sms` or `push` (a notification in the company's own mobile app).
      */
-    channel?: 'email' | 'sms' | 'push' | null | (string & {});
+    channel: 'email' | 'sms' | 'push' | null | (string & {});
     /**
      * `pending_approval`: more recipients than the approval threshold, waiting for someone to approve it. `approved`: approved, about to be queued. `scheduled`: waits for its send time (email only). `queued`, then `sending`: being sent. `completed`: every recipient was handled (see the counts). `cancelled`: cancelled before it was sent. `failed`: the job stopped on an error (see `error_message`).
      */
-    status?: 'pending_approval' | 'approved' | 'queued' | 'sending' | 'completed' | 'cancelled' | 'failed' | 'scheduled' | null | (string & {});
+    status: 'pending_approval' | 'approved' | 'queued' | 'sending' | 'completed' | 'cancelled' | 'failed' | 'scheduled' | null | (string & {});
     /**
      * Subject of an email, or title of a push notification; `null` for SMS.
      */
-    subject?: string | null;
+    subject: string | null;
     /**
      * The audience filters the job was created with (`params` of the request), as a JSON-encoded object.
      */
-    query_params?: string | null;
+    query_params: string | null;
     /**
      * What was sent, as a JSON-encoded object: `message`, `subject`, and the channel's options (for email `template`, `bcc`, `send_at`, `send_to_me`, `send_to_lecturer`; for push `mobile_app_id`, `user_ids`, `data`).
      */
-    message_template?: string | null;
+    message_template: string | null;
     /**
      * When it was approved (`YYYY-MM-DD HH:MM:SS`); `null` when not.
      */
-    approved_at?: string | null;
+    approved_at: string | null;
     /**
      * When it was created (`YYYY-MM-DD HH:MM:SS`).
      */
-    created_at?: string | null;
+    created_at: string | null;
     /**
      * When every recipient was handled (`YYYY-MM-DD HH:MM:SS`); `null` until then.
      */
-    completed_at?: string | null;
+    completed_at: string | null;
     /**
      * SMS only: when delivery reports stopped being awaited (`YYYY-MM-DD HH:MM:SS`); reports can arrive for about 48 hours after sending. `null` until then, and for email and push.
      */
-    delivery_finalized_at?: string | null;
+    delivery_finalized_at: string | null;
     /**
      * Why the job failed; `null` otherwise.
      */
-    error_message?: string | null;
+    error_message: string | null;
 };
 
 export type MessageJobRecipient = {
     /**
      * Id of the recipient row.
      */
-    id?: number;
+    id: number;
     /**
      * Id of the message job.
      */
-    job_id?: number;
+    job_id: number;
     /**
      * Id of the batch the recipient was sent in.
      */
-    chunk_id?: number;
+    chunk_id: number;
     /**
      * Id of the company.
      */
-    company_id?: number;
+    company_id: number;
     /**
      * Id of the registration the recipient was found through; `0` for a push recipient given by `user_ids`.
      */
-    registration_id?: number;
+    registration_id: number;
     /**
      * Id of the client.
      */
-    user_id?: number;
+    user_id: number;
     /**
      * The client's email address.
      */
-    email?: string | null;
+    email: string | null;
     /**
      * The phone number an SMS went to (`+421…`); `null` for email and push, and for an SMS recipient whose number is not valid.
      */
-    phone?: string | null;
+    phone: string | null;
     /**
      * `pending`, `prepared` and `sending`: not sent yet. `sent`: handed to the provider; final for email and push. `delivered` and `undelivered`: the SMS delivery report. `bounced`: the email bounced. `rejected`: the provider refused it. `failed`: it could not be sent (see `error_key`). `skipped`: left out (see `error_key`).
      */
-    status?: 'pending' | 'prepared' | 'sending' | 'sent' | 'delivered' | 'bounced' | 'rejected' | 'undelivered' | 'failed' | 'skipped' | null | (string & {});
+    status: 'pending' | 'prepared' | 'sending' | 'sent' | 'delivered' | 'bounced' | 'rejected' | 'undelivered' | 'failed' | 'skipped' | null | (string & {});
     /**
      * What was sent to this recipient, with merge tags filled in, as a JSON-encoded object.
      */
-    payload?: string | null;
+    payload: string | null;
     /**
      * The provider's id of the message.
      */
-    external_id?: string | null;
+    external_id: string | null;
     /**
      * Details of a failure, in English, for support; may change. Use `error_key` in code.
      */
-    error_message?: string | null;
+    error_message: string | null;
     /**
      * Machine-readable reason for `failed`, `rejected`, `undelivered` or `skipped`; `null` otherwise. Values include `duplicate_number` (SMS: the number already gets this message), `push_no_device` (the client has no usable device in the app), `push_rejected` (the push provider refused the device) and `push_credential_invalid` (the app's push credentials were refused).
      */
-    error_key?: string | null;
+    error_key: string | null;
     /**
      * When it was sent (`YYYY-MM-DD HH:MM:SS`); `null` until then.
      */
-    sent_at?: string | null;
+    sent_at: string | null;
     /**
      * When `status` last changed (`YYYY-MM-DD HH:MM:SS`).
      */
-    status_updated_at?: string | null;
+    status_updated_at: string | null;
 };
 
 /**
@@ -4598,73 +4661,73 @@ export type Me = {
     /**
      * The key's client id.
      */
-    client_id?: string;
+    client_id: string;
     /**
      * The region the key belongs to.
      */
-    region?: 'EU' | 'UK' | 'ASIA' | (string & {});
+    region: 'EU' | 'UK' | 'ASIA' | (string & {});
     /**
      * The key's access groups.
      */
-    groups?: Array<string>;
+    groups: Array<string>;
     /**
      * The company's rate tier, the same for all its keys.
      */
-    tier?: string;
+    tier: string;
     /**
-     * The company's point budget, shared by all its keys.
+     * The company's point budget, shared by all its keys. `null` when the budget can't be determined.
      */
-    points?: {
+    points: {
         /**
          * Points per minute.
          */
-        limit_minute?: number;
+        limit_minute: number;
         /**
          * Points left in the current minute.
          */
-        remaining_minute?: number;
+        remaining_minute: number;
         /**
          * Points per day (UTC).
          */
-        limit_day?: number;
+        limit_day: number;
         /**
          * Points left today.
          */
-        remaining_day?: number;
+        remaining_day: number;
         /**
          * When the daily budget resets (midnight UTC).
          */
-        reset_day?: string;
-    };
+        reset_day: string;
+    } | null;
     /**
      * The token this request was made with.
      */
-    token?: {
+    token: {
         /**
          * When the token expires.
          */
-        expires_at?: string;
+        expires_at: string;
     };
     /**
      * Every operation this key may call.
      */
-    operations?: Array<{
+    operations: Array<{
         /**
          * The operation id, as in this reference.
          */
-        op?: string;
+        op: string;
         /**
          * The HTTP method.
          */
-        method?: string;
+        method: string;
         /**
          * The path, with placeholders such as `{ID}`.
          */
-        path?: string;
+        path: string;
         /**
          * Points the call costs.
          */
-        cost?: number;
+        cost: number;
     }>;
 };
 
@@ -4839,11 +4902,11 @@ export type GetEventsData = {
         /**
          * Only sessions that have already started. The value is not read: `past=false` filters as well, so leave the parameter out to include future sessions.
          */
-        past?: boolean;
+        past?: true;
         /**
          * Only sessions from the start of today onwards. The value is not read: `upcoming_events=false` filters as well.
          */
-        upcoming_events?: boolean;
+        upcoming_events?: true;
         /**
          * `true` or `1`: only sessions of active classes in public, unarchived programmes. `false` does not filter.
          */
@@ -5902,9 +5965,9 @@ export type GetRegistrationsData = {
          */
         created_to?: string;
         /**
-         * With `schedule_id`: widens the class filter to every class in the same class group as that class. Ignored without `schedule_id`.
+         * With `schedule_id`: widens the class filter to every class in the same class group as that class. Ignored without `schedule_id`. The value is not read as true or false: any value but `0` widens it, `schedule_groups=false` included, so leave the parameter out to keep the filter to that class.
          */
-        schedule_groups?: boolean;
+        schedule_groups?: true;
         /**
          * A JSON-encoded object of `GET /schedules` filters, for example `{"course_id":"12","billing_period_id":"3"}`. Registrations are limited to the classes that search finds (classes in `active` or `inactive` status unless it says otherwise). If it finds no class, no class filter is applied.
          */
@@ -6173,6 +6236,12 @@ export type PutRegistrationsIdData = {
         linking?: {
             [key: string]: unknown;
         };
+        /**
+         * With `action: change_status` to `canceled` (and in a preflight check): what to do with the accommodation rooms the person leaves, one object per room: `reservation_id`, `release` (`release` or `keep`) and `price` (`apply`, `keep`, or `custom` with `amount`). Needed only when a registration with a room is cancelled now; a preflight check lists the rooms and what each needs in `affected`. With `schedule_at` nothing is asked: the rooms are settled when the cancellation takes effect.
+         */
+        decisions?: Array<{
+            [key: string]: unknown;
+        }>;
         /**
          * With `action: change_status`: an email to send the client, with `subject`, `body` and `template`. Sent only when all three are given.
          */
@@ -7237,19 +7306,19 @@ export type GetSchedulesData = {
         /**
          * Only lead-collection classes. The value is not read: `lead_only=false` filters as well, so leave the parameter out to include all classes.
          */
-        lead_only?: boolean;
+        lead_only?: true;
         /**
          * Only classes running now (started, not yet ended). The value is not read: `false` filters as well.
          */
-        in_progress?: boolean;
+        in_progress?: true;
         /**
          * Only classes that have ended. The value is not read: `false` filters as well.
          */
-        ended?: boolean;
+        ended?: true;
         /**
          * Only classes that have not started yet. The value is not read: `false` filters as well.
          */
-        not_started?: boolean;
+        not_started?: true;
         /**
          * `true` / `false`: only classes whose billing period is / is not active.
          */
@@ -7341,15 +7410,15 @@ export type PostSchedulesData = {
         /**
          * The programme the class belongs to. Required.
          */
-        course_id?: number;
+        course_id: number;
         /**
          * The class's main instructor (user id). Required.
          */
-        trainer_id?: number;
+        trainer_id: number;
         /**
          * The room at the venue. Required.
          */
-        room_id?: number;
+        room_id: number;
         /**
          * The venue. Without it, one of the company's active venues is used.
          */
@@ -7357,19 +7426,19 @@ export type PostSchedulesData = {
         /**
          * Number of places in the class. Required.
          */
-        capacity?: number;
+        capacity: number;
         /**
          * The class name. Required.
          */
-        name?: string;
+        name: string;
         /**
          * Whether the class runs all day. Required.
          */
-        all_day?: boolean;
+        all_day: boolean;
         /**
          * Whether clients can book the class online. Required.
          */
-        online_registration?: boolean;
+        online_registration: boolean;
         /**
          * Session length in minutes. Default `60`.
          */
@@ -8217,6 +8286,10 @@ export type GetInboundPaymentsData = {
          * `true`: only transactions not attributed to any billing profile.
          */
         invoice_profile_unattributed?: boolean;
+        /**
+         * `true`: only transactions waiting to be matched that have at least one suggestion (see `suggestions`). `false`: only transactions without one.
+         */
+        has_suggestions?: boolean;
         /**
          * `posting_date_desc` (default), `posting_date_asc`, `created_desc`, `created_asc`. Ties are ordered by id.
          */
@@ -9077,6 +9150,14 @@ export type GetUsersData = {
          * Only users with one of these roles in the company (see `role.role` for what each means). Pipe-separate several. Unknown values are ignored; if none is known, the list is empty.
          */
         roles?: string;
+        /**
+         * Zero-based page number. Default `0`. A page past the end returns an empty `data`.
+         */
+        page?: number;
+        /**
+         * Users per page. Default `50`.
+         */
+        page_size?: number;
     };
     url: '/users';
 };
