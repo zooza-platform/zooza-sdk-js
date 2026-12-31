@@ -38,14 +38,19 @@ jobs:
           BRANCH: api-${{ steps.update.outputs.revision }}
           TITLE: "${{ steps.update.outputs.version }}: update from the API"
         run: |
-          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
-            echo "$BRANCH already exists: nothing to do."
+          # Any state: a pull request that a person closed isn't opened again.
+          existing=$(gh pr list --head "$BRANCH" --state all --json number --jq length)
+          if [ "$existing" != 0 ]; then
+            echo "$BRANCH already has a pull request: nothing to do."
             exit 0
           fi
-          git config user.name "Zooza"
-          git config user.email "developer@zooza.online"
-          git switch -c "$BRANCH"
-          git add openapi src/generated src/version.ts package.json package-lock.json
-          git commit -m "$TITLE"
-          git push origin "$BRANCH"
+          # The branch can be there without one, when an earlier run failed in between.
+          if ! git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            git config user.name "Zooza"
+            git config user.email "developer@zooza.online"
+            git switch -c "$BRANCH"
+            git add openapi src/generated src/version.ts package.json package-lock.json
+            git commit -m "$TITLE"
+            git push origin "$BRANCH"
+          fi
           gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file update.md
