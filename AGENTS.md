@@ -12,4 +12,7 @@
 - `version` in `package.json` and `src/version.ts` change together.
 - This repository is public.
 
+`node scripts/update.mjs` takes in the live API document and suggests the next version. The workflow "Update from API" runs it
+every day and opens a pull request when something changed.
+
 `npm run check` runs the type check, the tests and the build. It needs Node.js 22.18 or newer.

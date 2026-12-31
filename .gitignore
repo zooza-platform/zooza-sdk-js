@@ -4,3 +4,4 @@ dist/
 .env*
 CLAUDE.local.md
 .DS_Store
+update.md

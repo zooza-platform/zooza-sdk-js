@@ -1,0 +1,51 @@
+# Opens a pull request when the live API document has changed. It never publishes: that is the Release workflow.
+name: Update from API
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * *"
+
+permissions:
+  contents: read
+
+concurrency: update
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the change list compares with the last release tag
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - id: update
+        run: node scripts/update.mjs
+      # Here, because a pull request opened by a workflow doesn't start the Test workflow.
+      - if: steps.update.outputs.changed == 'true'
+        run: npm run check
+      - name: Open a pull request
+        if: steps.update.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: api-${{ steps.update.outputs.revision }}
+          TITLE: "${{ steps.update.outputs.version }}: update from the API"
+        run: |
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            echo "$BRANCH already exists: nothing to do."
+            exit 0
+          fi
+          git config user.name "Zooza"
+          git config user.email "developer@zooza.online"
+          git switch -c "$BRANCH"
+          git add openapi src/generated src/version.ts package.json package-lock.json
+          git commit -m "$TITLE"
+          git push origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file update.md
