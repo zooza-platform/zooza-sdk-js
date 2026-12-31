@@ -1,0 +1,50 @@
+# Puts the version in package.json on npm as a staged version. It becomes public only when a maintainer approves it on
+# npm with 2FA. Runs only by hand, and stores no npm token (trusted publishing).
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: release
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run generate
+      - name: Generated code is up to date
+        run: git diff --exit-code src/generated
+      - run: npm run check
+      - run: npm pack --ignore-scripts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: "*.tgz"
+          if-no-files-found: error
+
+  # Apart from the build, so that no build tool ever runs with permission to publish.
+  stage:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+      - run: npm install --global npm@11.21.3
+      - run: npm stage publish ./*.tgz --access public
